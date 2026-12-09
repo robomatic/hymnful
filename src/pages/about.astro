@@ -1,0 +1,66 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="How coverage works" description="How Christmas Hymns measures how many verses a recording sings.">
+  <article class="prose">
+    <h1>How coverage works</h1>
+    <p class="lede">
+      Most Christmas hymns have more verses than the radio ever plays. Coverage shows how much of the real hymn a recording sings.
+    </p>
+
+    <h2>Which verses count</h2>
+    <p>
+      Each hymn's verses come from the version most hymnals print today. Some hymns have extra verses that only a few hymnals
+      include, like the two Civil War verses of “I Heard the Bells on Christmas Day.” Those are shown with a dashed outline.
+      Singing one is a bonus, and leaving it out never lowers a score.
+    </p>
+
+    <h2>How a recording is scored</h2>
+    <ul>
+      <li>A verse sung all the way through counts as one.</li>
+      <li>A verse with at least half its lines sung counts as half.</li>
+      <li>A refrain counts once, however many times it's repeated.</li>
+      <li>Modernized wording still counts as the same verse.</li>
+      <li>New lines, bridges or a different song mixed in are noted but don't count.</li>
+      <li>Instrumental recordings are listed but not scored.</li>
+    </ul>
+    <p>
+      So a recording that sings verses 1 and 3 of “O Holy Night” covers 2 of 3 verses.
+    </p>
+
+    <h2>Who checks it</h2>
+    <p>
+      A recording only gets a score after someone has listened to it and noted which verses it sings.
+      One check earns a single tick (✓), and a second, independent check earns two (✓✓).
+      Recordings nobody has checked yet are listed with empty squares, so the site never shows a guess.
+    </p>
+
+    <h2 id="contribute">Suggest a recording or a correction</h2>
+    <p>
+      Send the artist, the recording, and which verses you heard, with a timestamp if you can.
+      New suggestions are listed as soon as someone checks them.
+    </p>
+    <p><a class="button" href="mailto:hello@example.com?subject=Christmas%20Hymns%3A%20recording%20suggestion">Email a suggestion</a></p>
+
+    <h2>Choosing where to listen</h2>
+    <p>
+      Every recording has a Listen button. Pick YouTube, Apple Music, Spotify or Pandora with “Listen on” at the top
+      of the page and every button opens that app. Your choice is saved in this browser. The arrow next to a button
+      lists the other apps for that one recording.
+    </p>
+    <p>
+      “Listen on” opens the exact recording. “Find on” means we don’t have a direct link yet, so it searches that app for it.
+    </p>
+
+    <h2>Where the rest comes from</h2>
+    <p>
+      Full verse texts link to <a href="https://hymnary.org">Hymnary.org</a>. Practice links open the hymn in the <a href="https://singyourpart.com">Sing Your Part</a> app, where you can turn up your own part (soprano, alto, tenor or bass) and practice along.
+    </p>
+  </article>
+</Base>
+
+<style>
+  h1 { font-size: var(--step-5); }
+  ul { padding-left: 1.2rem; }
+  li { margin-bottom: 0.35rem; }
+</style>

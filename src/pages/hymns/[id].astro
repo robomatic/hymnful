@@ -1,0 +1,143 @@
+---
+import Base from "../../layouts/Base.astro";
+import StanzaStrip from "../../components/StanzaStrip.astro";
+import RecordingRow from "../../components/RecordingRow.astro";
+import PracticeMenu from "../../components/PracticeMenu.astro";
+import { hymns, seasonName, tuneCase } from "../../lib/data.js";
+
+export function getStaticPaths() {
+  return hymns.map((h) => ({ params: { id: h.id }, props: { hymn: h } }));
+}
+
+const { hymn } = Astro.props;
+const words = [
+  hymn.text.author,
+  hymn.text.year,
+].filter(Boolean).join(", ");
+const music = [hymn.tune.composer, hymn.tune.year].filter(Boolean).join(", ");
+const checked = hymn.recordings.filter((r) => r.coverage);
+const vocalUnchecked = hymn.recordings.filter((r) => !r.coverage);
+---
+<Base title={hymn.title} description={`${hymn.title}: all ${hymn.verses.length} verses, practice your part, and which recordings sing which verses.`}>
+  <a class="back" href="/">← All hymns</a>
+
+  <article>
+    <header class="hymn-head">
+      <span class={`season season--${hymn.season}`}>{seasonName(hymn.season)}</span>
+      <h1>{hymn.title}</h1>
+      {hymn.alt_titles.length > 0 && <p class="aka">Also known as {hymn.alt_titles.join(", ")}</p>}
+
+      <dl class="credits">
+        <div>
+          <dt>Words</dt>
+          <dd>
+            {words}
+            {hymn.text.translator && <>; translated by {hymn.text.translator}</>}
+          </dd>
+        </div>
+        <div>
+          <dt>Music</dt>
+          <dd><span class="tune">{tuneCase(hymn.tune.name)}</span>{music && <>, {music}</>}</dd>
+        </div>
+      </dl>
+
+      <div class="actions">
+        <a class="button button--primary" href={hymn.links.full_verses}>Read all verses on Hymnary.org</a>
+        <PracticeMenu hymn={hymn} />
+      </div>
+    </header>
+
+    <section class="verses" aria-labelledby="verses-h">
+      <h2 id="verses-h">The verses</h2>
+      <ol class="verse-list">
+        {hymn.verses.map((v) => (
+          <li class:list={[!v.core && "is-optional"]}>
+            <span class="vn" aria-hidden="true">{v.n}</span>
+            <span class="vt">
+              {v.first_line}
+              {!v.core && <span class="opt-note">Printed in some hymnals only</span>}
+            </span>
+          </li>
+        ))}
+      </ol>
+      {hymn.verse_notes && <p class="verse-notes">{hymn.verse_notes}</p>}
+    </section>
+
+    <section class="recordings" aria-labelledby="rec-h">
+      <div class="rec-head">
+        <h2 id="rec-h">Recordings</h2>
+      </div>
+      <p class="rec-intro">
+        Each square is a verse of the hymn, in order. Gold means the artist sings that verse.
+        Coverage counts the {hymn.coreCount} verses most hymnals print.
+      </p>
+
+      {hymn.recordings.length === 0 ? (
+        <div class="empty">
+          <p>No recordings are listed for this hymn yet.</p>
+          <p>Know a good one? <a href="/about#contribute">Suggest a recording</a>.</p>
+        </div>
+      ) : (
+        <>
+          {checked.length > 0 && (
+            <ol class="rec-list" role="list">
+              {checked.map((r) => <RecordingRow rec={r} hymn={hymn} show="artist" />)}
+            </ol>
+          )}
+          {vocalUnchecked.length > 0 && (
+            <>
+              {checked.length > 0 && <h3 class="sub">Not checked yet</h3>}
+              <ol class="rec-list" role="list">
+                {vocalUnchecked.map((r) => <RecordingRow rec={r} hymn={hymn} show="artist" />)}
+              </ol>
+            </>
+          )}
+          <p class="contribute">
+            Listened to one of these? <a href="/about#contribute">Tell us which verses it sings</a>.
+          </p>
+        </>
+      )}
+    </section>
+  </article>
+</Base>
+
+<style>
+  .hymn-head h1 {
+    font-size: var(--step-5);
+    margin-top: 0.5rem;
+    max-width: 16ch;
+  }
+  .aka { margin: 0.6rem 0 0; color: var(--ink-soft); font-style: italic; font-family: var(--serif); font-size: var(--step-1); }
+
+  .credits { margin: 1.6rem 0 0; display: grid; gap: 0.3rem; max-width: var(--measure); }
+  .credits div { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; }
+  .credits dt { color: var(--ink-soft); }
+  .credits dd { margin: 0; }
+  .tune { font-family: var(--serif-sc); font-size: 1.08em; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.8rem; }
+
+  .verses, .recordings { margin-top: 3.5rem; max-width: var(--measure); }
+  .verses h2, .recordings h2 { font-size: var(--step-3); }
+
+  .verse-list { list-style: none; margin: 1rem 0 0; padding: 0; border-top: 1.5px solid var(--ink); }
+  .verse-list li {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    align-items: baseline;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .vn { font-family: var(--serif); font-size: var(--step-2); color: var(--gilt-deep); }
+  .vt { font-family: var(--serif); font-size: var(--step-1); line-height: 1.45; }
+  .is-optional .vn { color: var(--ink-soft); }
+  .is-optional .vt { color: var(--ink-soft); }
+  .opt-note { display: block; font-family: var(--sans); font-size: var(--step--1); font-style: italic; }
+  .verse-notes { margin: 1rem 0 0; color: var(--ink-soft); font-size: var(--step--1); max-width: 38rem; }
+
+  .rec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; }
+  .rec-intro { color: var(--ink-soft); margin: 0.6rem 0 1rem; max-width: 38rem; }
+  .rec-list { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
+  .sub { font-size: var(--step-1); margin: 2rem 0 0.5rem; color: var(--ink-soft); }
+  .contribute { margin-top: 1.2rem; color: var(--ink-soft); }
+</style>

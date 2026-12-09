@@ -1,0 +1,22 @@
+{
+  "name": "christmas-hymns",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "validate": "node scripts/coverage.mjs",
+    "discover": "node scripts/discover.mjs",
+    "dev": "astro dev",
+    "build": "node scripts/coverage.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/alegreya-sans": "^5.3.1",
+    "@fontsource/im-fell-english": "^5.3.1",
+    "@fontsource/im-fell-english-sc": "^5.3.1",
+    "astro": "^7.4.14"
+  },
+  "allowScripts": {
+    "fsevents@2.3.3": true
+  }
+}

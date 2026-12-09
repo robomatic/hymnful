@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+import { artists } from "../../lib/data.js";
+
+const byLetter = new Map();
+for (const a of artists) {
+  const key = a.name.replace(/^the\s+/i, "")[0].toUpperCase();
+  const letter = /[A-Z]/.test(key) ? key : "#";
+  if (!byLetter.has(letter)) byLetter.set(letter, []);
+  byLetter.get(letter).push(a);
+}
+const letters = [...byLetter.keys()].sort();
+---
+<Base title="Artists" description="Every artist with a recording of a traditional Christmas hymn, and how many verses they sing.">
+  <h1>Artists</h1>
+  <p class="lede">Everyone who has a recording listed here, with the hymns they recorded.</p>
+
+  <div class="az">
+    {letters.map((l) => (
+      <section class="letter">
+        <h2>{l}</h2>
+        <ul role="list">
+          {byLetter.get(l).map((a) => (
+            <li>
+              <a href={`/artists/${a.slug}`}>{a.name}</a>
+              <span>{[...new Set(a.entries.map((e) => e.hymn.title))].join(", ")}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  h1 { font-size: var(--step-5); }
+  .az { margin-top: 2.5rem; columns: 2 22rem; column-gap: 3rem; }
+  .letter { break-inside: avoid; margin-bottom: 1.8rem; }
+  .letter h2 { font-size: var(--step-3); color: var(--gilt-deep); border-bottom: 1.5px solid var(--ink); padding-bottom: 0.2rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 0.55rem 0; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; }
+  li a { font-family: var(--serif); font-size: var(--step-1); text-decoration: none; }
+  li a:hover { text-decoration: underline; text-decoration-color: var(--gilt); }
+  li span { font-size: var(--step--1); color: var(--ink-soft); }
+</style>

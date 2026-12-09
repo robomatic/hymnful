@@ -1,0 +1,33 @@
+---
+import Base from "../../layouts/Base.astro";
+import RecordingRow from "../../components/RecordingRow.astro";
+import { artists } from "../../lib/data.js";
+
+export function getStaticPaths() {
+  return artists.map((a) => ({ params: { slug: a.slug }, props: { artist: a } }));
+}
+const { artist } = Astro.props;
+const entries = [...artist.entries].sort((a, b) => a.hymn.title.localeCompare(b.hymn.title));
+const checked = entries.filter((e) => e.rec.coverage);
+const avg = checked.length
+  ? Math.round((checked.reduce((n, e) => n + e.rec.coverage.ratio, 0) / checked.length) * 100)
+  : null;
+---
+<Base title={artist.name} description={`Christmas hymns recorded by ${artist.name}, and which verses each one sings.`}>
+  <a class="back" href="/artists">← All artists</a>
+  <h1>{artist.name}</h1>
+  <p class="lede">
+    {entries.length} hymn{entries.length > 1 ? "s" : ""} recorded.
+    {avg === null
+      ? " None checked for verse coverage yet."
+      : ` Across the ${checked.length} checked, they sing ${avg}% of the verses on average.`}
+  </p>
+  <ol class="list" role="list">
+    {entries.map((e) => <RecordingRow rec={e.rec} hymn={e.hymn} show="hymn" />)}
+  </ol>
+</Base>
+
+<style>
+  h1 { font-size: var(--step-5); }
+  .list { list-style: none; margin: 2.2rem 0 0; padding: 0; max-width: var(--measure); border-top: 1.5px solid var(--ink); }
+</style>

@@ -1,0 +1,53 @@
+---
+// Curator-only: every attempt to check this recording's verses, failed or not.
+// Rendered only by `npm run dev`; production builds leave it out entirely.
+import { ATTEMPT_OK, METHOD_LABEL, RESULT_LABEL } from "../lib/data.js";
+
+interface Props {
+  attempts?: any[];
+}
+const { attempts = [] } = Astro.props;
+const show = import.meta.env.DEV;
+const day = (d) => {
+  const t = new Date(`${d}T12:00:00`);
+  return isNaN(t) ? d : t.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+};
+---
+{show && attempts.length > 0 && (
+  <div class="dev-attempts" data-dev>
+    {(
+      <ol role="list">
+        {attempts.map((a) => (
+          <li class:list={["dev-tag", ATTEMPT_OK.has(a.result) ? "dev-ok" : "dev-fail"]} title={a.notes ?? ""}>
+            <span class="dev-mark" aria-hidden="true">{ATTEMPT_OK.has(a.result) ? "✓" : "✕"}</span>
+            {day(a.date)}: {METHOD_LABEL[a.method] ?? a.method}, {RESULT_LABEL[a.result] ?? a.result}
+            {a.by && <span class="dev-by"> ({a.by})</span>}
+            {a.source && <> <a href={a.source} target="_blank" rel="noopener">source</a></>}
+          </li>
+        ))}
+      </ol>
+    )}
+  </div>
+)}
+
+<style>
+  /* Deliberately off-palette so curator-only marks are never mistaken for the public design. */
+  .dev-attempts { grid-column: 1 / -1; }
+  .dev-attempts ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .dev-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.5rem;
+    border: 1.5px dashed var(--dev, #b0306a);
+    border-radius: 3px;
+    font-size: 0.75rem;
+    color: var(--dev, #b0306a);
+    background: #fdf2f7;
+  }
+  .dev-ok { --dev: #1f6b43; background: #eef8f1; }
+  .dev-none { --dev: #6b6f80; background: transparent; }
+  .dev-mark { font-weight: 700; }
+  .dev-by { opacity: 0.8; }
+  .dev-tag a { color: inherit; text-decoration-color: currentColor; }
+</style>

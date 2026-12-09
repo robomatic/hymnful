@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+site-data.json
+data/discover-candidates.json
+.DS_Store

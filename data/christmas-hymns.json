@@ -1,0 +1,4464 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "updated": "2026-12-09",
+    "description": "Source of truth for the Christmas Hymns site: hymns, canonical verses, links, and artist recordings with verse coverage.",
+    "coverage_rules": {
+      "formula": "coverage = (core verses fully sung + 0.5 * core verses partly sung) / number of core verses",
+      "core_vs_optional": "Optional verses (core=false) never lower coverage. Singing one is reported as a bonus.",
+      "partial_verses": "A stanza counts as partial when at least half of its lines are sung. Fewer than half is not counted.",
+      "refrains": "A repeated refrain counts once. It is a verse only when the hymn lists it as one (for example go-tell-it).",
+      "wording_variants": "A modernized or translated wording of a stanza counts as that stanza.",
+      "added_material": "Newly written lines, bridges or interpolated songs are recorded in added_material and never count toward coverage.",
+      "instrumentals": "Instrumental recordings have status 'instrumental' and no coverage. They are listed separately on the site.",
+      "medleys": "A medley is one recording entry under its primary hymn, with also_covers listing the other hymn ids. Coverage is computed per hymn."
+    },
+    "status_values": {
+      "unreviewed": "Listed recording; coverage not yet checked. Album and year details are also unconfirmed.",
+      "suggested": "Coverage proposed by an automated tool or one contributor. Not shown as final.",
+      "verified": "Coverage confirmed by listening, by at least one curator, with evidence recorded.",
+      "double_verified": "Confirmed independently by two curators.",
+      "instrumental": "No sung text."
+    },
+    "link_status_values": {
+      "full_verses_status": "'verified' = canonical Hymnary.org text page; 'search' = Hymnary.org search link, to be swapped for the text page.",
+      "sing_your_part": "A list, one entry per hymnal in the Sing Your Part app that has this hymn. 'verified' = opened in the app and showed this hymn; 'unavailable' = the app has it but shows a copyright-permission notice, so the site hides it. URL pattern: https://singyourpart.app/hymnal/<code>/song/<number>."
+    },
+    "sources": {
+      "hymnal_numbers": "Hymnary.org indexes: TPH2018, HOG2015, TH1961",
+      "sing_your_part_url_pattern": "https://singyourpart.app/hymnal/<code>/song/<number> (codes: tph2018 Trinity Psalter Hymnal, hog2015 Hymns of Grace, th1961 Trinity Hymnal 1961, cc2020 Cantus Christi 2020; checked 2026-12-09). Each hymnal's song list: https://singyourpart.app/hymnals/<Hymnal Name>/manifest.json"
+    },
+    "review_attempts": {
+      "what": "Every attempt to check a recording's verses, successful or not, newest last. Shown to curators in `npm run dev` only.",
+      "fields": "date, method (youtube_transcript | lyrics | listened | whisper | other), by, result, source, notes",
+      "result_values": {
+        "suggested": "Verses found and saved as a suggestion",
+        "verified": "A person listened and confirmed",
+        "no_transcript": "The source had no usable captions or transcript",
+        "not_found": "No official upload or source could be found",
+        "mismatch": "The source turned out to be a different recording or version",
+        "inconclusive": "Looked, but couldn't tell which verses are sung"
+      }
+    }
+  },
+  "hymns": [
+    {
+      "id": "silent-night",
+      "title": "Silent Night",
+      "alt_titles": [
+        "Silent Night! Holy Night!",
+        "Stille Nacht"
+      ],
+      "season": "christmas",
+      "first_line": "Silent night, holy night, all is calm, all is bright",
+      "text": {
+        "author": "Joseph Mohr",
+        "translator": "John Freeman Young",
+        "year": 1818
+      },
+      "tune": {
+        "name": "STILLE NACHT",
+        "composer": "Franz Xaver Gruber",
+        "year": 1818
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/text/silent_night_holy_night_all_is_calm_all",
+        "full_verses_status": "verified",
+        "sing_your_part": [
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 315,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/315",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 236,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/236",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 161,
+            "url": "https://singyourpart.app/hymnal/th1961/song/161",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 588,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/588",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "calm",
+          "n": 1,
+          "first_line": "Silent night, holy night, all is calm, all is bright",
+          "core": true
+        },
+        {
+          "id": "shepherds",
+          "n": 2,
+          "first_line": "Silent night, holy night, shepherds quake at the sight",
+          "core": true
+        },
+        {
+          "id": "son-of-god",
+          "n": 3,
+          "first_line": "Silent night, holy night, Son of God, love's pure light",
+          "core": true
+        },
+        {
+          "id": "wondrous-star",
+          "n": 4,
+          "first_line": "Silent night, holy night, wondrous star, lend thy light",
+          "core": false
+        }
+      ],
+      "verse_notes": "Mohr's German original has six stanzas; Young's English translation is usually printed as three. The 'wondrous star' stanza appears in some hymnals.",
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "bing-crosby-silent-night-1935",
+          "artist": "Bing Crosby",
+          "title": "Silent Night",
+          "album": null,
+          "year": 1935,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=yOw9LPtTITA"
+          },
+          "notes": "YouTube check 2026-12-09: no captions or transcript on the official upload, so no suggestion. Needs someone to listen. The linked upload is labeled 'Silent Night, Holy Night (1935 Single Version)' on Bing Crosby's channel.",
+          "review_attempts": [
+            {
+              "date": "2026-12-09",
+              "method": "youtube_transcript",
+              "by": "claude",
+              "result": "no_transcript",
+              "source": "https://www.youtube.com/watch?v=yOw9LPtTITA",
+              "notes": "The official upload has no captions or transcript."
+            }
+          ]
+        },
+        {
+          "id": "elvis-presley-silent-night-1957",
+          "artist": "Elvis Presley",
+          "title": "Silent Night",
+          "album": "Elvis' Christmas Album",
+          "year": 1957,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=XO7Cubs4zVw"
+          },
+          "notes": "YouTube check 2026-12-09: no captions or transcript on the official upload, so no suggestion. Needs someone to listen. The official lyric video (https://www.youtube.com/watch?v=zv9bLSxeFGI) also has no captions, but shows the words on screen, which makes listening quick. Ignore the 2008 duet with Sara Evans; that's a different recording.",
+          "review_attempts": [
+            {
+              "date": "2026-12-09",
+              "method": "youtube_transcript",
+              "by": "claude",
+              "result": "no_transcript",
+              "source": "https://www.youtube.com/watch?v=XO7Cubs4zVw",
+              "notes": "The official upload has no captions or transcript."
+            }
+          ]
+        },
+        {
+          "id": "simon-garfunkel-7-o-clock-news-silent-night-1966",
+          "artist": "Simon & Garfunkel",
+          "title": "7 O'Clock News/Silent Night",
+          "album": "Parsley, Sage, Rosemary and Thyme",
+          "year": 1966,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=JkJlmYwMgRM"
+          },
+          "notes": "Sung over a spoken news bulletin; coverage counts the sung text only. YouTube check 2026-12-09: no captions or transcript on the official upload, so no suggestion. Needs someone to listen. Linked upload is from the Simon & Garfunkel Topic channel.",
+          "review_attempts": [
+            {
+              "date": "2026-12-09",
+              "method": "youtube_transcript",
+              "by": "claude",
+              "result": "no_transcript",
+              "source": "https://www.youtube.com/watch?v=JkJlmYwMgRM",
+              "notes": "The official upload has no captions or transcript."
+            }
+          ]
+        },
+        {
+          "id": "mariah-carey-silent-night-1994",
+          "artist": "Mariah Carey",
+          "title": "Silent Night",
+          "album": "Merry Christmas",
+          "year": 1994,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=Q63O54RuL-o"
+          },
+          "notes": "YouTube check 2026-12-09: no captions or transcript on the official upload, so no suggestion. Needs someone to listen. Her official lyric video (https://www.youtube.com/watch?v=P4xSNa_6htA) has no captions either.",
+          "review_attempts": [
+            {
+              "date": "2026-12-09",
+              "method": "youtube_transcript",
+              "by": "claude",
+              "result": "no_transcript",
+              "source": "https://www.youtube.com/watch?v=Q63O54RuL-o",
+              "notes": "The official upload has no captions or transcript."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "o-come-all-ye-faithful",
+      "title": "O Come, All Ye Faithful",
+      "alt_titles": [
+        "Adeste Fideles"
+      ],
+      "season": "christmas",
+      "first_line": "O come, all ye faithful, joyful and triumphant",
+      "text": {
+        "author": "attr. John Francis Wade",
+        "translator": "Frederick Oakeley",
+        "year": 1743
+      },
+      "tune": {
+        "name": "ADESTE FIDELES",
+        "composer": "attr. John Francis Wade",
+        "year": 1751
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=O+come%2C+all+ye+faithful%2C+joyful+and+triumphant+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 319,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/319",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 151,
+            "url": "https://singyourpart.app/hymnal/th1961/song/151",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 231,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/231",
+            "status": "unavailable",
+            "checked": "2026-12-09",
+            "notes": "The app shows: the copyright holder has not yet granted permission."
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 567,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/567",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "come-adore",
+          "n": 1,
+          "first_line": "O come, all ye faithful, joyful and triumphant",
+          "core": true
+        },
+        {
+          "id": "true-god",
+          "n": 2,
+          "first_line": "True God of true God, Light from Light eternal",
+          "core": true
+        },
+        {
+          "id": "choirs-of-angels",
+          "n": 3,
+          "first_line": "Sing, choirs of angels, sing in exultation",
+          "core": true
+        },
+        {
+          "id": "yea-lord",
+          "n": 4,
+          "first_line": "Yea, Lord, we greet thee, born this happy morning",
+          "core": true
+        },
+        {
+          "id": "shepherds",
+          "n": 5,
+          "first_line": "See how the shepherds, summoned to his cradle",
+          "core": false
+        },
+        {
+          "id": "star-led",
+          "n": 6,
+          "first_line": "Lo, star-led chieftains, Magi, Christ adoring",
+          "core": false
+        }
+      ],
+      "verse_notes": "Stanza 2 also appears as 'God of God, Light of Light'. Treat wording variants of the same stanza as the same verse id.",
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "nat-king-cole-o-come-all-ye-faithful-adeste-fideles-1960",
+          "artist": "Nat King Cole",
+          "title": "O Come All Ye Faithful (Adeste Fideles)",
+          "album": "The Magic of Christmas",
+          "year": 1960,
+          "type": "vocal",
+          "verses_sung": [
+            "come-adore",
+            "choirs-of-angels"
+          ],
+          "partial_verses": [],
+          "added_material": null,
+          "status": "verified",
+          "evidence": {
+            "method": "youtube_transcript",
+            "source": "https://www.youtube.com/watch?v=9UwpVfZ_LPY",
+            "source_title": "Nat King Cole - O Come All Ye Faithful (Official Music Video) (Nat King Cole channel, 2021)",
+            "verse_starts": {
+              "come-adore": "0:19",
+              "choirs-of-angels": "1:10"
+            },
+            "date": "2026-12-09",
+            "notes": "Uploaded captions (not auto-generated), clean and complete. Verse 1 then the 'O come, let us adore him' refrain; 'Sing, choirs of angels' then the refrain again, ending at about 2:08. 'True God of true God' and 'Yea, Lord, we greet thee' have no matching lines. The video is a 2021 animation; confirm its audio is the 1960 recording from The Magic of Christmas listed here."
+          },
+          "reviewed_by": [
+            "Rob"
+          ],
+          "last_checked": "2026-12-09",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=9UwpVfZ_LPY"
+          },
+          "review_attempts": [
+            {
+              "date": "2026-12-09",
+              "method": "youtube_transcript",
+              "by": "claude",
+              "result": "suggested",
+              "source": "https://www.youtube.com/watch?v=9UwpVfZ_LPY",
+              "notes": "Clean uploaded captions; verses 1 and 3 with refrains."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hark-the-herald",
+      "title": "Hark! The Herald Angels Sing",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Hark! the herald angels sing, \"Glory to the newborn King\"",
+      "text": {
+        "author": "Charles Wesley",
+        "translator": null,
+        "year": 1739
+      },
+      "tune": {
+        "name": "MENDELSSOHN",
+        "composer": "Felix Mendelssohn, arr. William H. Cummings",
+        "year": 1840
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Hark%21+the+herald+angels+sing%2C+%22Glory+to+the+newborn+King%22+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 311,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/311",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 238,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/238",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 168,
+            "url": "https://singyourpart.app/hymnal/th1961/song/168",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 572,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/572",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "glory-newborn-king",
+          "n": 1,
+          "first_line": "Hark! the herald angels sing, \"Glory to the newborn King\"",
+          "core": true
+        },
+        {
+          "id": "highest-heaven",
+          "n": 2,
+          "first_line": "Christ, by highest heaven adored, Christ the everlasting Lord",
+          "core": true
+        },
+        {
+          "id": "prince-of-peace",
+          "n": 3,
+          "first_line": "Hail the heaven-born Prince of Peace! Hail the Sun of Righteousness!",
+          "core": true
+        },
+        {
+          "id": "desire-of-nations",
+          "n": 4,
+          "first_line": "Come, Desire of nations, come",
+          "core": false
+        }
+      ],
+      "verse_notes": null,
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "mariah-carey-hark-gloria-1994",
+          "artist": "Mariah Carey",
+          "title": "Hark! The Herald Angels Sing/Gloria (In Excelsis Deo)",
+          "album": "Merry Christmas",
+          "year": 1994,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "also_covers": [
+            "angels-we-have-heard"
+          ],
+          "notes": "Medley: count each hymn's stanzas against that hymn.",
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "joy-to-the-world",
+      "title": "Joy to the World",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Joy to the world, the Lord is come!",
+      "text": {
+        "author": "Isaac Watts",
+        "translator": null,
+        "year": 1719
+      },
+      "tune": {
+        "name": "ANTIOCH",
+        "composer": "arr. Lowell Mason",
+        "year": 1839
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Joy+to+the+world%2C+the+Lord+is+come%21+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 299,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/299",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 149,
+            "url": "https://singyourpart.app/hymnal/th1961/song/149",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 224,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/224",
+            "status": "unavailable",
+            "checked": "2026-12-09",
+            "notes": "The app shows: the copyright holder has not yet granted permission."
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 566,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/566",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "lord-is-come",
+          "n": 1,
+          "first_line": "Joy to the world, the Lord is come!",
+          "core": true
+        },
+        {
+          "id": "savior-reigns",
+          "n": 2,
+          "first_line": "Joy to the earth, the Savior reigns!",
+          "core": true
+        },
+        {
+          "id": "no-more-sins",
+          "n": 3,
+          "first_line": "No more let sins and sorrows grow",
+          "core": true
+        },
+        {
+          "id": "rules-the-world",
+          "n": 4,
+          "first_line": "He rules the world with truth and grace",
+          "core": true
+        }
+      ],
+      "verse_notes": null,
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "mariah-carey-joy-to-the-world-1994",
+          "artist": "Mariah Carey",
+          "title": "Joy to the World",
+          "album": "Merry Christmas",
+          "year": 1994,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "notes": "Check for material from the 1970 Three Dog Night song of the same name; log it as added_material.",
+          "review_attempts": []
+        },
+        {
+          "id": "whitney-houston-joy-to-the-world-1996",
+          "artist": "Whitney Houston",
+          "title": "Joy to the World",
+          "album": "The Preacher's Wife (soundtrack)",
+          "year": 1996,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "o-little-town",
+      "title": "O Little Town of Bethlehem",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "O little town of Bethlehem, how still we see thee lie",
+      "text": {
+        "author": "Phillips Brooks",
+        "translator": null,
+        "year": 1868
+      },
+      "tune": {
+        "name": "ST. LOUIS",
+        "composer": "Lewis H. Redner",
+        "year": 1868
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=O+little+town+of+Bethlehem%2C+how+still+we+see+thee+lie+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 323,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/323",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 242,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/242",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 152,
+            "url": "https://singyourpart.app/hymnal/th1961/song/152",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 571,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/571",
+            "status": "verified",
+            "checked": "2026-12-09",
+            "tune": "ST. LOUIS"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 570,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/570",
+            "status": "verified",
+            "checked": "2026-12-09",
+            "notes": "Second setting in this hymnal; the app page doesn't name the tune.",
+            "tune_label": "second setting"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "still-we-see",
+          "n": 1,
+          "first_line": "O little town of Bethlehem, how still we see thee lie",
+          "core": true
+        },
+        {
+          "id": "born-of-mary",
+          "n": 2,
+          "first_line": "For Christ is born of Mary, and gathered all above",
+          "core": true
+        },
+        {
+          "id": "how-silently",
+          "n": 3,
+          "first_line": "How silently, how silently, the wondrous gift is given",
+          "core": true
+        },
+        {
+          "id": "holy-child",
+          "n": 4,
+          "first_line": "O holy Child of Bethlehem, descend to us, we pray",
+          "core": true
+        },
+        {
+          "id": "children-pure",
+          "n": 5,
+          "first_line": "Where children pure and happy pray to the blessed Child",
+          "core": false
+        }
+      ],
+      "verse_notes": null,
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "elvis-presley-o-little-town-of-bethlehem-1957",
+          "artist": "Elvis Presley",
+          "title": "O Little Town of Bethlehem",
+          "album": "Elvis' Christmas Album",
+          "year": 1957,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "the-first-noel",
+      "title": "The First Noel",
+      "alt_titles": [
+        "The First Nowell"
+      ],
+      "season": "christmas",
+      "first_line": "The first Noel the angel did say",
+      "text": {
+        "author": "Traditional English",
+        "translator": null,
+        "year": 1823
+      },
+      "tune": {
+        "name": "THE FIRST NOWELL",
+        "composer": "Traditional English, arr. John Stainer",
+        "year": 1871
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=The+first+Noel+the+angel+did+say+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 223,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/223",
+            "status": "unavailable",
+            "checked": "2026-12-09",
+            "notes": "The app shows: the copyright holder has not yet granted permission."
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 577,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/577",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "angel-did-say",
+          "n": 1,
+          "first_line": "The first Noel the angel did say",
+          "core": true
+        },
+        {
+          "id": "looked-up",
+          "n": 2,
+          "first_line": "They looked up and saw a star",
+          "core": true
+        },
+        {
+          "id": "same-star",
+          "n": 3,
+          "first_line": "And by the light of that same star",
+          "core": true
+        },
+        {
+          "id": "northwest",
+          "n": 4,
+          "first_line": "This star drew nigh to the northwest",
+          "core": true
+        },
+        {
+          "id": "wise-men-three",
+          "n": 5,
+          "first_line": "Then entered in those wise men three",
+          "core": true
+        },
+        {
+          "id": "one-accord",
+          "n": 6,
+          "first_line": "Then let us all with one accord",
+          "core": true
+        }
+      ],
+      "verse_notes": null,
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "frank-sinatra-the-first-noel-1957",
+          "artist": "Frank Sinatra",
+          "title": "The First Noel",
+          "album": "A Jolly Christmas From Frank Sinatra",
+          "year": 1957,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "d8492b9f-591a-4112-b590-60655a69576f",
+            "url": "https://musicbrainz.org/recording/d8492b9f-591a-4112-b590-60655a69576f",
+            "attributes": [],
+            "length_seconds": 164
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "choir-of-kings-college-cambridge-simon-preston-sir-david-willcocks-the-first-nowell-1961",
+          "artist": "Choir of King’s College, Cambridge, Simon Preston, Sir David Willcocks",
+          "title": "The First Nowell",
+          "album": null,
+          "year": 1961,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "c765f362-1743-4e18-9b5a-c34ac905b362",
+            "url": "https://musicbrainz.org/recording/c765f362-1743-4e18-9b5a-c34ac905b362",
+            "attributes": [],
+            "length_seconds": 292
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "nat-king-cole-the-first-noel-1960",
+          "artist": "Nat King Cole",
+          "title": "The First Noel",
+          "album": "The Magic of Christmas",
+          "year": 1960,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "bed05682-3db0-42ae-9ecc-25e06bf00183",
+            "url": "https://musicbrainz.org/recording/bed05682-3db0-42ae-9ecc-25e06bf00183",
+            "attributes": [],
+            "length_seconds": 118
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "elvis-presley-the-first-noel-1971",
+          "artist": "Elvis Presley",
+          "title": "The First Noel",
+          "album": "Elvis Sings the Wonderful World of Christmas",
+          "year": 1971,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "69cfa759-25b1-452f-aa77-72f75840d6bc",
+            "url": "https://musicbrainz.org/recording/69cfa759-25b1-452f-aa77-72f75840d6bc",
+            "attributes": [],
+            "length_seconds": 132
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "whitney-houston-the-first-noel-2003",
+          "artist": "Whitney Houston",
+          "title": "The First Noël",
+          "album": "One Wish (The Holiday Album) (Deluxe Version)",
+          "year": 2003,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "514dd021-1d99-429b-9828-619abab5d9bd",
+            "url": "https://musicbrainz.org/recording/514dd021-1d99-429b-9828-619abab5d9bd",
+            "attributes": [],
+            "length_seconds": 195
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "ella-fitzgerald-the-first-noel-1967",
+          "artist": "Ella Fitzgerald",
+          "title": "The First Noel",
+          "album": "Ella Fitzgerald’s Christmas",
+          "year": 1967,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "8903d34e-3fc0-43eb-bf0b-fea90f8a3bee",
+            "url": "https://musicbrainz.org/recording/8903d34e-3fc0-43eb-bf0b-fea90f8a3bee",
+            "attributes": [
+              "cover"
+            ],
+            "length_seconds": 109
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "andy-williams-the-first-noel-1963",
+          "artist": "Andy Williams",
+          "title": "The First Noël",
+          "album": "The Andy Williams Christmas Album",
+          "year": 1963,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "a1fe4f53-f56e-4fe0-81f3-3a97818460b1",
+            "url": "https://musicbrainz.org/recording/a1fe4f53-f56e-4fe0-81f3-3a97818460b1",
+            "attributes": [
+              "cover"
+            ],
+            "length_seconds": 189
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "johnny-mathis-percy-faith-and-his-orchestra-the-first-noel-1958",
+          "artist": "Johnny Mathis, Percy Faith & His Orchestra",
+          "title": "The First Noel",
+          "album": "Merry Christmas",
+          "year": 1958,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "e5e5dde8-f63e-4c1b-8db7-c62d82ce5f8d",
+            "url": "https://musicbrainz.org/recording/e5e5dde8-f63e-4c1b-8db7-c62d82ce5f8d",
+            "attributes": [],
+            "length_seconds": 230
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "josh-groban-feat-faith-hill-the-first-noel-2007",
+          "artist": "Josh Groban feat. Faith Hill",
+          "title": "The First Noël",
+          "album": "Noël",
+          "year": 2007,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "1b14a482-b06c-4e03-b7a3-31fe11438004",
+            "url": "https://musicbrainz.org/recording/1b14a482-b06c-4e03-b7a3-31fe11438004",
+            "attributes": [
+              "cover"
+            ],
+            "length_seconds": 274
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "angels-we-have-heard",
+      "title": "Angels We Have Heard on High",
+      "alt_titles": [
+        "Gloria in Excelsis Deo"
+      ],
+      "season": "christmas",
+      "first_line": "Angels we have heard on high",
+      "text": {
+        "author": "Traditional French",
+        "translator": "James Chadwick",
+        "year": 1862
+      },
+      "tune": {
+        "name": "GLORIA",
+        "composer": "Traditional French",
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Angels+we+have+heard+on+high+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 318,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/318",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 227,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/227",
+            "status": "unavailable",
+            "checked": "2026-12-09",
+            "notes": "The app shows: the copyright holder has not yet granted permission."
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 573,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/573",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "on-high",
+          "n": 1,
+          "first_line": "Angels we have heard on high",
+          "core": true
+        },
+        {
+          "id": "jubilee",
+          "n": 2,
+          "first_line": "Shepherds, why this jubilee?",
+          "core": true
+        },
+        {
+          "id": "come-to-bethlehem",
+          "n": 3,
+          "first_line": "Come to Bethlehem and see",
+          "core": true
+        },
+        {
+          "id": "manger-laid",
+          "n": 4,
+          "first_line": "See him in a manger laid",
+          "core": false
+        }
+      ],
+      "verse_notes": null,
+      "text_status": "draft",
+      "recordings": []
+    },
+    {
+      "id": "it-came-upon",
+      "title": "It Came Upon the Midnight Clear",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "It came upon the midnight clear",
+      "text": {
+        "author": "Edmund H. Sears",
+        "translator": null,
+        "year": 1849
+      },
+      "tune": {
+        "name": "CAROL",
+        "composer": "Richard Storrs Willis",
+        "year": 1850
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=It+came+upon+the+midnight+clear+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 246,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/246",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 157,
+            "url": "https://singyourpart.app/hymnal/th1961/song/157",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 593,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/593",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "midnight-clear",
+          "n": 1,
+          "first_line": "It came upon the midnight clear",
+          "core": true
+        },
+        {
+          "id": "cloven-skies",
+          "n": 2,
+          "first_line": "Still through the cloven skies they come",
+          "core": true
+        },
+        {
+          "id": "woes-of-sin",
+          "n": 3,
+          "first_line": "Yet with the woes of sin and strife",
+          "core": true
+        },
+        {
+          "id": "crushing-load",
+          "n": 4,
+          "first_line": "And ye, beneath life's crushing load",
+          "core": true
+        },
+        {
+          "id": "days-hastening",
+          "n": 5,
+          "first_line": "For lo! the days are hastening on",
+          "core": true
+        }
+      ],
+      "verse_notes": "Many hymnals omit stanza 3.",
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "frank-sinatra-it-came-upon-a-midnight-clear-1957",
+          "artist": "Frank Sinatra",
+          "title": "It Came Upon a Midnight Clear",
+          "album": "A Jolly Christmas From Frank Sinatra",
+          "year": 1957,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "6861e803-5e73-4ee9-ba4e-2f7883920ec5",
+            "url": "https://musicbrainz.org/recording/6861e803-5e73-4ee9-ba4e-2f7883920ec5",
+            "attributes": [],
+            "length_seconds": 172
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "ella-fitzgerald-it-came-upon-a-midnight-clear-1967",
+          "artist": "Ella Fitzgerald",
+          "title": "It Came Upon a Midnight Clear",
+          "album": "Ella Fitzgerald’s Christmas",
+          "year": 1967,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "1608dbe1-4798-4a69-99fa-0aede4b10b0e",
+            "url": "https://musicbrainz.org/recording/1608dbe1-4798-4a69-99fa-0aede4b10b0e",
+            "attributes": [
+              "cover"
+            ],
+            "length_seconds": 200
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "the-manhattan-transfer-it-came-upon-a-midnight-clear-1992",
+          "artist": "The Manhattan Transfer",
+          "title": "It Came Upon a Midnight Clear",
+          "album": "The Christmas Album",
+          "year": 1992,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "3b056e80-1977-4332-8f46-292804ce1fcc",
+            "url": "https://musicbrainz.org/recording/3b056e80-1977-4332-8f46-292804ce1fcc",
+            "attributes": [],
+            "length_seconds": 355
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "johnny-mathis-percy-faith-and-his-orchestra-it-came-upon-the-midnight-clear-1958",
+          "artist": "Johnny Mathis, Percy Faith & His Orchestra",
+          "title": "It Came Upon the Midnight Clear",
+          "album": "Merry Christmas",
+          "year": 1958,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "6cafe3d3-6a62-4c1d-9221-40191d07653d",
+            "url": "https://musicbrainz.org/recording/6cafe3d3-6a62-4c1d-9221-40191d07653d",
+            "attributes": [],
+            "length_seconds": 188
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "rosemary-clooney-it-came-upon-a-midnight-clear-1963",
+          "artist": "Rosemary Clooney",
+          "title": "It Came Upon a Midnight Clear",
+          "album": "Have Yourself a Merry Little Christmas",
+          "year": 1963,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "ce92b1b5-e04a-4a36-af51-8e4d134cd895",
+            "url": "https://musicbrainz.org/recording/ce92b1b5-e04a-4a36-af51-8e4d134cd895",
+            "attributes": [
+              "cover"
+            ],
+            "length_seconds": 163
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "josh-groban-it-came-upon-a-midnight-clear-2007",
+          "artist": "Josh Groban",
+          "title": "It Came Upon a Midnight Clear",
+          "album": "Noël",
+          "year": 2007,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "d70b4852-31c2-4e88-8b74-368d54be30da",
+            "url": "https://musicbrainz.org/recording/d70b4852-31c2-4e88-8b74-368d54be30da",
+            "attributes": [
+              "cover"
+            ],
+            "length_seconds": 253
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "johnny-cash-it-came-upon-a-midnight-clear-album-version-1980",
+          "artist": "Johnny Cash",
+          "title": "It Came Upon a Midnight Clear (album version)",
+          "album": "Classic Christmas",
+          "year": 1980,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "19e6a24a-db3e-442d-86c0-b479bce665dc",
+            "url": "https://musicbrainz.org/recording/19e6a24a-db3e-442d-86c0-b479bce665dc",
+            "attributes": [],
+            "length_seconds": 219
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "leontyne-price-wiener-philharmoniker-herbert-von-karajan-it-came-upon-the-midnight-clear-1961",
+          "artist": "Leontyne Price, Wiener Philharmoniker, Herbert von Karajan",
+          "title": "It Came Upon the Midnight Clear",
+          "album": "Christmas Recitals",
+          "year": 1961,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "1239f7ab-69e1-40d5-8e6c-87b96cdcbef9",
+            "url": "https://musicbrainz.org/recording/1239f7ab-69e1-40d5-8e6c-87b96cdcbef9",
+            "attributes": [],
+            "length_seconds": 111
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "o-holy-night",
+      "title": "O Holy Night",
+      "alt_titles": [
+        "Cantique de Noël"
+      ],
+      "season": "christmas",
+      "first_line": "O holy night! The stars are brightly shining",
+      "text": {
+        "author": "Placide Cappeau",
+        "translator": "John Sullivan Dwight",
+        "year": 1847
+      },
+      "tune": {
+        "name": "CANTIQUE DE NOËL",
+        "composer": "Adolphe Adam",
+        "year": 1847
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=O+holy+night%21+The+stars+are+brightly+shining+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 240,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/240",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "stars-brightly",
+          "n": 1,
+          "first_line": "O holy night! The stars are brightly shining",
+          "core": true
+        },
+        {
+          "id": "light-of-faith",
+          "n": 2,
+          "first_line": "Led by the light of faith serenely beaming",
+          "core": true
+        },
+        {
+          "id": "truly-he-taught",
+          "n": 3,
+          "first_line": "Truly he taught us to love one another",
+          "core": true
+        }
+      ],
+      "verse_notes": null,
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "mariah-carey-o-holy-night-1994",
+          "artist": "Mariah Carey",
+          "title": "O Holy Night",
+          "album": "Merry Christmas",
+          "year": 1994,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "review_attempts": []
+        },
+        {
+          "id": "celine-dion-o-holy-night-1998",
+          "artist": "Celine Dion",
+          "title": "O Holy Night",
+          "album": "These Are Special Times",
+          "year": 1998,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "review_attempts": []
+        },
+        {
+          "id": "nsync-o-holy-night-1998",
+          "artist": "NSYNC",
+          "title": "O Holy Night",
+          "album": "Home for Christmas",
+          "year": 1998,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "review_attempts": []
+        },
+        {
+          "id": "josh-groban-o-holy-night-2007",
+          "artist": "Josh Groban",
+          "title": "O Holy Night",
+          "album": "Noël",
+          "year": 2007,
+          "type": "vocal",
+          "verses_sung": [
+            "stars-brightly"
+          ],
+          "partial_verses": [
+            "truly-he-taught"
+          ],
+          "added_material": null,
+          "status": "verified",
+          "evidence": {
+            "method": "youtube_transcript",
+            "source": "https://www.youtube.com/watch?v=hJw-ey1DPRA",
+            "source_title": "Josh Groban - O Holy Night [OFFICIAL AUDIO] (Josh Groban channel)",
+            "verse_starts": {
+              "stars-brightly": "0:09",
+              "truly-he-taught": "2:03"
+            },
+            "date": "2026-12-09",
+            "notes": "Auto-generated captions. Verse 2 ('Led by the light of faith') has no matching lines. Verse 3's first two lines fall in an uncaptioned stretch (2:03-2:21); the rest of verse 3 is clear from 2:21. YouTube's music card for this upload says 'O Holy Night (Live 2002)', so it may be the live bonus track rather than the 2007 studio recording. Confirm which recording this is."
+          },
+          "reviewed_by": [
+            "Rob"
+          ],
+          "last_checked": "2026-12-09",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=hJw-ey1DPRA"
+          },
+          "review_attempts": [
+            {
+              "date": "2026-12-09",
+              "method": "youtube_transcript",
+              "by": "claude",
+              "result": "suggested",
+              "source": "https://www.youtube.com/watch?v=hJw-ey1DPRA",
+              "notes": "Auto-captions matched verses 1 and 3; verse 3's opening lines were not captioned."
+            },
+            {
+              "date": "2026-12-09",
+              "method": "listened",
+              "by": "Rob",
+              "result": "verified",
+              "source": "https://www.youtube.com/watch?v=hJw-ey1DPRA",
+              "notes": "Marked verified."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "away-in-a-manger",
+      "title": "Away in a Manger",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Away in a manger, no crib for a bed",
+      "text": {
+        "author": "Anonymous (stanza 3 attr. John T. McFarland)",
+        "translator": null,
+        "year": 1885
+      },
+      "tune": {
+        "name": "CRADLE SONG / MUELLER",
+        "composer": "William J. Kirkpatrick / James R. Murray",
+        "year": 1895
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Away+in+a+manger%2C+no+crib+for+a+bed+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 232,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/232",
+            "status": "verified",
+            "checked": "2026-12-09",
+            "tune": "MUELLER"
+          },
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 235,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/235",
+            "status": "verified",
+            "checked": "2026-12-09",
+            "tune": "CRADLE SONG"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 589,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/589",
+            "status": "verified",
+            "checked": "2026-12-09",
+            "tune": "MUELLER"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 590,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/590",
+            "status": "verified",
+            "checked": "2026-12-09",
+            "tune": "CRADLE SONG"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "no-crib",
+          "n": 1,
+          "first_line": "Away in a manger, no crib for a bed",
+          "core": true
+        },
+        {
+          "id": "cattle-lowing",
+          "n": 2,
+          "first_line": "The cattle are lowing, the baby awakes",
+          "core": true
+        },
+        {
+          "id": "be-near-me",
+          "n": 3,
+          "first_line": "Be near me, Lord Jesus, I ask thee to stay",
+          "core": true
+        }
+      ],
+      "verse_notes": "Two common tunes. Record the tune per recording in notes.",
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "nat-king-cole-away-in-a-manger-1960",
+          "artist": "Nat King Cole",
+          "title": "Away in a Manger",
+          "album": "The Magic of Christmas",
+          "year": 1960,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "946016bf-9f3d-48ff-a41e-77f9c422e076",
+            "url": "https://musicbrainz.org/recording/946016bf-9f3d-48ff-a41e-77f9c422e076",
+            "attributes": [],
+            "length_seconds": 121
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "andy-williams-away-in-a-manger-1963",
+          "artist": "Andy Williams",
+          "title": "Away in a Manger",
+          "album": "The Andy Williams Christmas Album",
+          "year": 1963,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "3238660d-69e7-4003-9261-305f42f26f1e",
+            "url": "https://musicbrainz.org/recording/3238660d-69e7-4003-9261-305f42f26f1e",
+            "attributes": [
+              "cover"
+            ],
+            "length_seconds": 174
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "reba-mcentire-away-in-a-manger-1985",
+          "artist": "Reba McEntire",
+          "title": "Away in a Manger",
+          "album": "Tennessee Christmas",
+          "year": 1985,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "bb51be27-67a2-40d2-9a30-084942bcfe72",
+            "url": "https://musicbrainz.org/recording/bb51be27-67a2-40d2-9a30-084942bcfe72",
+            "attributes": [
+              "cover"
+            ],
+            "length_seconds": 146
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "ella-fitzgerald-away-in-a-manger-1967",
+          "artist": "Ella Fitzgerald",
+          "title": "Away in a Manger",
+          "album": "Ella Fitzgerald’s Christmas",
+          "year": 1967,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "7f6a255c-f1c8-4b1f-b995-34ef78ad5e26",
+            "url": "https://musicbrainz.org/recording/7f6a255c-f1c8-4b1f-b995-34ef78ad5e26",
+            "attributes": [
+              "cover"
+            ],
+            "length_seconds": 132
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "gladys-knight-and-the-pips-away-in-a-manger-1975",
+          "artist": "Gladys Knight & the Pips",
+          "title": "Away in a Manger",
+          "album": "Bless This House",
+          "year": 1975,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "cc535292-8a16-411e-8787-b2cf7aaef236",
+            "url": "https://musicbrainz.org/recording/cc535292-8a16-411e-8787-b2cf7aaef236",
+            "attributes": [],
+            "length_seconds": 150
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "new-york-philharmonic-mormon-tabernacle-choir-leonard-bernstein-away-in-a-manger-1963",
+          "artist": "New York Philharmonic, Mormon Tabernacle Choir, Leonard Bernstein",
+          "title": "Away in a Manger",
+          "album": "The Joy of Christmas",
+          "year": 1963,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "92f5edc2-0962-4aa2-b606-7fa180cec3f0",
+            "url": "https://musicbrainz.org/recording/92f5edc2-0962-4aa2-b606-7fa180cec3f0",
+            "attributes": [],
+            "length_seconds": 199
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "choir-of-kings-college-cambridge-away-in-a-manger-1986",
+          "artist": "Choir of King’s College, Cambridge",
+          "title": "Away in a Manger",
+          "album": "Christmas Carols From King's College",
+          "year": 1986,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "7d64a9ee-909b-4f4b-94ca-c048c311246e",
+            "url": "https://musicbrainz.org/recording/7d64a9ee-909b-4f4b-94ca-c048c311246e",
+            "attributes": [],
+            "length_seconds": 130
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "carrie-underwood-away-in-a-manger-2020",
+          "artist": "Carrie Underwood",
+          "title": "Away in a Manger",
+          "album": "My Gift",
+          "year": 2020,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "266253b4-a2bf-4834-ac57-3d5ec5756b1d",
+            "url": "https://musicbrainz.org/recording/266253b4-a2bf-4834-ac57-3d5ec5756b1d",
+            "attributes": [
+              "cover"
+            ],
+            "length_seconds": 161
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "what-child-is-this",
+      "title": "What Child Is This?",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "What child is this, who, laid to rest",
+      "text": {
+        "author": "William Chatterton Dix",
+        "translator": null,
+        "year": 1865
+      },
+      "tune": {
+        "name": "GREENSLEEVES",
+        "composer": "Traditional English",
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=What+child+is+this%2C+who%2C+laid+to+rest+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 317,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/317",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 230,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/230",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 580,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/580",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "laid-to-rest",
+          "n": 1,
+          "first_line": "What child is this, who, laid to rest",
+          "core": true
+        },
+        {
+          "id": "mean-estate",
+          "n": 2,
+          "first_line": "Why lies he in such mean estate",
+          "core": true
+        },
+        {
+          "id": "incense-gold",
+          "n": 3,
+          "first_line": "So bring him incense, gold, and myrrh",
+          "core": true
+        }
+      ],
+      "verse_notes": null,
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "andrea-bocelli-mary-j-blige-what-child-is-this-2009",
+          "artist": "Andrea Bocelli & Mary J. Blige",
+          "title": "What Child Is This",
+          "album": "My Christmas",
+          "year": 2009,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "review_attempts": []
+        },
+        {
+          "id": "vince-guaraldi-trio-what-child-is-this-1965",
+          "artist": "Vince Guaraldi Trio",
+          "title": "What Child Is This",
+          "album": "A Charlie Brown Christmas",
+          "year": 1965,
+          "type": "instrumental",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "instrumental",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "god-rest-ye-merry",
+      "title": "God Rest Ye Merry, Gentlemen",
+      "alt_titles": [
+        "God Rest You Merry, Gentlemen"
+      ],
+      "season": "christmas",
+      "first_line": "God rest ye merry, gentlemen, let nothing you dismay",
+      "text": {
+        "author": "Traditional English",
+        "translator": null,
+        "year": null
+      },
+      "tune": {
+        "name": "GOD REST YOU MERRY",
+        "composer": "Traditional English",
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=God+rest+ye+merry%2C+gentlemen%2C+let+nothing+you+dismay+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 314,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/314",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 160,
+            "url": "https://singyourpart.app/hymnal/th1961/song/160",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 579,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/579",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "nothing-dismay",
+          "n": 1,
+          "first_line": "God rest ye merry, gentlemen, let nothing you dismay",
+          "core": true
+        },
+        {
+          "id": "in-bethlehem",
+          "n": 2,
+          "first_line": "In Bethlehem, in Israel, this blessed Babe was born",
+          "core": true
+        },
+        {
+          "id": "heavenly-father",
+          "n": 3,
+          "first_line": "From God our heavenly Father a blessed angel came",
+          "core": true
+        },
+        {
+          "id": "shepherds-tidings",
+          "n": 4,
+          "first_line": "The shepherds at those tidings rejoiced much in mind",
+          "core": true
+        },
+        {
+          "id": "sing-praises",
+          "n": 5,
+          "first_line": "Now to the Lord sing praises, all you within this place",
+          "core": true
+        }
+      ],
+      "verse_notes": "Stanza order and count vary a lot between sources. Match recordings by verse id, not by position.",
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "bnl-mclachlan-god-rest-we-three-kings-2004",
+          "artist": "Barenaked Ladies & Sarah McLachlan",
+          "title": "God Rest Ye Merry Gentlemen/We Three Kings",
+          "album": "Barenaked for the Holidays",
+          "year": 2004,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "also_covers": [
+            "we-three-kings"
+          ],
+          "notes": "Medley: count each hymn's stanzas against that hymn.",
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "we-three-kings",
+      "title": "We Three Kings",
+      "alt_titles": [
+        "We Three Kings of Orient Are"
+      ],
+      "season": "epiphany",
+      "first_line": "We three kings of Orient are",
+      "text": {
+        "author": "John Henry Hopkins Jr.",
+        "translator": null,
+        "year": 1857
+      },
+      "tune": {
+        "name": "KINGS OF ORIENT",
+        "composer": "John Henry Hopkins Jr.",
+        "year": 1857
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=We+three+kings+of+Orient+are+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 228,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/228",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "orient-are",
+          "n": 1,
+          "first_line": "We three kings of Orient are",
+          "core": true
+        },
+        {
+          "id": "gold",
+          "n": 2,
+          "first_line": "Born a King on Bethlehem's plain",
+          "core": true
+        },
+        {
+          "id": "frankincense",
+          "n": 3,
+          "first_line": "Frankincense to offer have I",
+          "core": true
+        },
+        {
+          "id": "myrrh",
+          "n": 4,
+          "first_line": "Myrrh is mine; its bitter perfume",
+          "core": true
+        },
+        {
+          "id": "glorious-now",
+          "n": 5,
+          "first_line": "Glorious now behold him arise",
+          "core": true
+        }
+      ],
+      "verse_notes": null,
+      "text_status": "draft",
+      "recordings": []
+    },
+    {
+      "id": "o-come-o-come-emmanuel",
+      "title": "O Come, O Come, Emmanuel",
+      "alt_titles": [],
+      "season": "advent",
+      "first_line": "O come, O come, Emmanuel",
+      "text": {
+        "author": "Latin 'O' Antiphons",
+        "translator": "John Mason Neale",
+        "year": 1851
+      },
+      "tune": {
+        "name": "VENI EMMANUEL",
+        "composer": "15th-c. French, adapt. Thomas Helmore",
+        "year": 1854
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=O+come%2C+O+come%2C+Emmanuel+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 293,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/293",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 218,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/218",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 147,
+            "url": "https://singyourpart.app/hymnal/th1961/song/147",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 547,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/547",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "emmanuel",
+          "n": 1,
+          "first_line": "O come, O come, Emmanuel",
+          "core": true
+        },
+        {
+          "id": "wisdom",
+          "n": 2,
+          "first_line": "O come, thou Wisdom from on high",
+          "core": true
+        },
+        {
+          "id": "lord-of-might",
+          "n": 3,
+          "first_line": "O come, O come, thou Lord of might",
+          "core": true
+        },
+        {
+          "id": "rod-of-jesse",
+          "n": 4,
+          "first_line": "O come, thou Rod of Jesse's stem",
+          "core": true
+        },
+        {
+          "id": "key-of-david",
+          "n": 5,
+          "first_line": "O come, thou Key of David, come",
+          "core": true
+        },
+        {
+          "id": "dayspring",
+          "n": 6,
+          "first_line": "O come, thou Dayspring from on high",
+          "core": true
+        },
+        {
+          "id": "desire-of-nations",
+          "n": 7,
+          "first_line": "O come, Desire of nations, bind",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verse ids follow the antiphon titles because hymnals order and select stanzas differently.",
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "enya-o-come-o-come-emmanuel-2008",
+          "artist": "Enya",
+          "title": "O Come, O Come, Emmanuel",
+          "album": "And Winter Came...",
+          "year": 2008,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "review_attempts": []
+        },
+        {
+          "id": "the-piano-guys-o-come-o-come-emmanuel-2012",
+          "artist": "The Piano Guys",
+          "title": "O Come, O Come, Emmanuel",
+          "album": null,
+          "year": 2012,
+          "type": "instrumental",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "instrumental",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "come-thou-long-expected",
+      "title": "Come, Thou Long-Expected Jesus",
+      "alt_titles": [],
+      "season": "advent",
+      "first_line": "Come, thou long-expected Jesus, born to set thy people free",
+      "text": {
+        "author": "Charles Wesley",
+        "translator": null,
+        "year": 1744
+      },
+      "tune": {
+        "name": "HYFRYDOL / STUTTGART",
+        "composer": "Rowland H. Prichard / Christian F. Witt",
+        "year": 1830
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Come%2C+thou+long-expected+Jesus%2C+born+to+set+thy+people+free+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 300,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/300",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 216,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/216",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 145,
+            "url": "https://singyourpart.app/hymnal/th1961/song/145",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 561,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/561",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "set-free",
+          "n": 1,
+          "first_line": "Come, thou long-expected Jesus, born to set thy people free",
+          "core": true
+        },
+        {
+          "id": "born-to-deliver",
+          "n": 2,
+          "first_line": "Born thy people to deliver, born a child and yet a King",
+          "core": true
+        }
+      ],
+      "verse_notes": "Wesley wrote four 4-line stanzas. Printed as two 8-line stanzas with HYFRYDOL, which is the unit used here.",
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "chris-tomlin-featuring-christy-nockels-come-thou-long-expected-jesus-2009",
+          "artist": "Chris Tomlin featuring Christy Nockels",
+          "title": "Come Thou Long Expected Jesus",
+          "album": "Glory in the Highest: Christmas Songs of Worship",
+          "year": 2009,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "16fd8c0e-f6ed-4324-bee5-63aa58a60a03",
+            "url": "https://musicbrainz.org/recording/16fd8c0e-f6ed-4324-bee5-63aa58a60a03",
+            "attributes": [
+              "live"
+            ],
+            "length_seconds": 179
+          },
+          "source": "musicbrainz",
+          "notes": "MusicBrainz marks this as a live recording.",
+          "review_attempts": []
+        },
+        {
+          "id": "choir-of-st-johns-college-cambridge-brian-runnett-george-guest-come-thou-long-expected-jesus-1964",
+          "artist": "Choir of St John’s College, Cambridge, Brian Runnett, George Guest",
+          "title": "Come, Thou Long Expected Jesus",
+          "album": "Hymns for all Seasons",
+          "year": 1964,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "e85de2c9-783e-45ec-af8d-bd706aaa4340",
+            "url": "https://musicbrainz.org/recording/e85de2c9-783e-45ec-af8d-bd706aaa4340",
+            "attributes": [],
+            "length_seconds": 107
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "2nd-chapter-of-acts-come-thou-long-expected-jesus-1988",
+          "artist": "2nd Chapter of Acts",
+          "title": "Come, Thou Long Expected Jesus",
+          "album": "Hymns II",
+          "year": 1988,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "d9f55bda-1538-4fe8-9df0-0ea681f13be2",
+            "url": "https://musicbrainz.org/recording/d9f55bda-1538-4fe8-9df0-0ea681f13be2",
+            "attributes": [],
+            "length_seconds": 292
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "salt-of-the-sound-come-thou-long-expected-jesus-2019",
+          "artist": "Salt of the Sound",
+          "title": "Come Thou Long Expected Jesus",
+          "album": "And on Earth, Peace",
+          "year": 2019,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "20a91716-1d80-4c56-acda-1c6ce202d965",
+            "url": "https://musicbrainz.org/recording/20a91716-1d80-4c56-acda-1c6ce202d965",
+            "attributes": [
+              "cover"
+            ],
+            "length_seconds": 223
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "wells-cathedral-choir-come-thou-long-expected-jesus-1997",
+          "artist": "Wells Cathedral Choir",
+          "title": "Come, Thou Long-expected Jesus",
+          "album": "Favourite Hymns From Wells Cathedral",
+          "year": 1997,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "222a66eb-da08-4f9a-9253-07a0a0982ca7",
+            "url": "https://musicbrainz.org/recording/222a66eb-da08-4f9a-9253-07a0a0982ca7",
+            "attributes": [],
+            "length_seconds": 121
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "angels-from-the-realms",
+      "title": "Angels from the Realms of Glory",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Angels from the realms of glory",
+      "text": {
+        "author": "James Montgomery",
+        "translator": null,
+        "year": 1816
+      },
+      "tune": {
+        "name": "REGENT SQUARE",
+        "composer": "Henry Smart",
+        "year": 1867
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Angels+from+the+realms+of+glory+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 313,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/313",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 164,
+            "url": "https://singyourpart.app/hymnal/th1961/song/164",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 222,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/222",
+            "status": "unavailable",
+            "checked": "2026-12-09",
+            "notes": "The app shows: the copyright holder has not yet granted permission."
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 574,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/574",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "realms-of-glory",
+          "n": 1,
+          "first_line": "Angels from the realms of glory",
+          "core": true
+        },
+        {
+          "id": "shepherds-abiding",
+          "n": 2,
+          "first_line": "Shepherds, in the field abiding",
+          "core": true
+        },
+        {
+          "id": "sages",
+          "n": 3,
+          "first_line": "Sages, leave your contemplations",
+          "core": true
+        },
+        {
+          "id": "saints",
+          "n": 4,
+          "first_line": "Saints, before the altar bending",
+          "core": true
+        },
+        {
+          "id": "all-creation",
+          "n": 5,
+          "first_line": "All creation, join in praising",
+          "core": false
+        }
+      ],
+      "verse_notes": null,
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "annie-lennox-angels-from-the-realms-of-glory-2010",
+          "artist": "Annie Lennox",
+          "title": "Angels From the Realms of Glory",
+          "album": "A Christmas Cornucopia",
+          "year": 2010,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "aba5d701-42f7-4f0e-948e-22965e1e5d93",
+            "url": "https://musicbrainz.org/recording/aba5d701-42f7-4f0e-948e-22965e1e5d93",
+            "attributes": [],
+            "length_seconds": 240
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "choir-of-kings-college-cambridge-angels-from-the-realms-of-glory-1996",
+          "artist": "Choir of King’s College, Cambridge",
+          "title": "Angels, From the Realms of Glory",
+          "album": "A Festival of Lessons & Carols from King's",
+          "year": 1996,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "06a8a009-b02e-4041-8d09-47b89c3dbef0",
+            "url": "https://musicbrainz.org/recording/06a8a009-b02e-4041-8d09-47b89c3dbef0",
+            "attributes": [],
+            "length_seconds": 158
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "the-sixteen-angels-from-the-realms-of-glory-1991",
+          "artist": "The Sixteen",
+          "title": "Angels From the Realms of Glory",
+          "album": "A Traditional Christmas Collection",
+          "year": 1991,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "a4d54f4d-e3ef-41c1-954b-486989d25c50",
+            "url": "https://musicbrainz.org/recording/a4d54f4d-e3ef-41c1-954b-486989d25c50",
+            "attributes": [],
+            "length_seconds": 240
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "the-everly-brothers-angels-from-the-realms-of-glory-1962",
+          "artist": "The Everly Brothers",
+          "title": "Angels, From the Realms of Glory",
+          "album": "Christmas With The Everly Brothers",
+          "year": 1962,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "addd13cb-708c-44b3-9309-746a8b53918c",
+            "url": "https://musicbrainz.org/recording/addd13cb-708c-44b3-9309-746a8b53918c",
+            "attributes": [
+              "cover"
+            ],
+            "length_seconds": 203
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "roger-whittaker-angels-from-the-realms-of-glory-1990",
+          "artist": "Roger Whittaker",
+          "title": "Angels From the Realms of Glory",
+          "album": "Tidings of Comfort and Joy",
+          "year": 1990,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "528e7a51-3922-44e5-819d-6671edb006e0",
+            "url": "https://musicbrainz.org/recording/528e7a51-3922-44e5-819d-6671edb006e0",
+            "attributes": [
+              "cover"
+            ],
+            "length_seconds": 190
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "kiri-te-kanawa-angels-from-the-realms-of-glory-1986",
+          "artist": "Kiri Te Kanawa",
+          "title": "Angels From the Realms of Glory",
+          "album": "Christmas with Kiri",
+          "year": 1986,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "70efac43-8fbb-4c79-8fa2-672ce14db41a",
+            "url": "https://musicbrainz.org/recording/70efac43-8fbb-4c79-8fa2-672ce14db41a",
+            "attributes": [
+              "live"
+            ],
+            "length_seconds": 213
+          },
+          "source": "musicbrainz",
+          "notes": "MusicBrainz marks this as a live recording.",
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "good-christian-men",
+      "title": "Good Christian Men, Rejoice",
+      "alt_titles": [
+        "Good Christian Friends, Rejoice"
+      ],
+      "season": "christmas",
+      "first_line": "Good Christian men, rejoice ... give ye heed to what we say: News! News!",
+      "text": {
+        "author": "Medieval Latin/German carol",
+        "translator": "John Mason Neale",
+        "year": 1853
+      },
+      "tune": {
+        "name": "IN DULCI JUBILO",
+        "composer": "Medieval German",
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Good+Christian+men%2C+rejoice+...+give+ye+heed+to+what+we+say%3A+News%21+News%21+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 308,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/308",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 226,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/226",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 159,
+            "url": "https://singyourpart.app/hymnal/th1961/song/159",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 591,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/591",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "news",
+          "n": 1,
+          "first_line": "Good Christian men, rejoice ... give ye heed to what we say: News! News!",
+          "core": true
+        },
+        {
+          "id": "joy",
+          "n": 2,
+          "first_line": "Good Christian men, rejoice ... now ye hear of endless bliss: Joy! Joy!",
+          "core": true
+        },
+        {
+          "id": "peace",
+          "n": 3,
+          "first_line": "Good Christian men, rejoice ... now ye need not fear the grave: Peace! Peace!",
+          "core": true
+        }
+      ],
+      "verse_notes": "Every stanza opens with the same line, so verse ids follow the keyword in each stanza.",
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "jessye-norman-american-boychoir-the-new-york-choral-society-empire-chamber-ensemble-robert-de-cormier-good-christian-men-rejoice-1987",
+          "artist": "Jessye Norman, American Boychoir, The New York Choral Society, Empire Chamber Ensemble, Robert De Cormier",
+          "title": "Good Christian Men Rejoice",
+          "album": "Christmastide",
+          "year": 1987,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "4e1d6ccb-1714-4fdf-aa4f-a1eddcebfdf8",
+            "url": "https://musicbrainz.org/recording/4e1d6ccb-1714-4fdf-aa4f-a1eddcebfdf8",
+            "attributes": [],
+            "length_seconds": 99
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "the-royal-philharmonic-chorus-the-royal-philharmonic-orchestra-good-christian-men-rejoice-1992",
+          "artist": "The Royal Philharmonic Chorus, The Royal Philharmonic Orchestra",
+          "title": "Good Christian Men, Rejoice!",
+          "album": "Glorious Christmas",
+          "year": 1992,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "db300749-d9fc-43cb-b8ca-47d28d0aa060",
+            "url": "https://musicbrainz.org/recording/db300749-d9fc-43cb-b8ca-47d28d0aa060",
+            "attributes": [],
+            "length_seconds": 132
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "roger-wagner-chorale-good-christian-men-rejoice-1992",
+          "artist": "Roger Wagner Chorale",
+          "title": "Good Christian Men, Rejoice",
+          "album": "A Glorious Christmas",
+          "year": 1992,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "46e22977-ee17-4613-accd-cbc3f03dd59e",
+            "url": "https://musicbrainz.org/recording/46e22977-ee17-4613-accd-cbc3f03dd59e",
+            "attributes": [],
+            "length_seconds": 129
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "guildford-cathedral-choir-good-christian-men-rejoice-1996",
+          "artist": "Guildford Cathedral Choir",
+          "title": "Good Christian Men Rejoice",
+          "album": "The Christmas Carols Album",
+          "year": 1996,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "eb04b9ea-f505-4c8e-85c8-c82d3a6c6c39",
+            "url": "https://musicbrainz.org/recording/eb04b9ea-f505-4c8e-85c8-c82d3a6c6c39",
+            "attributes": [],
+            "length_seconds": 105
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "john-schlitt-good-christian-men-rejoice-2013",
+          "artist": "John Schlitt",
+          "title": "Good Christian Men Rejoice",
+          "album": "The Christmas Project",
+          "year": 2013,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "5205fb90-e7b1-4138-bdb3-b2feb671cbd3",
+            "url": "https://musicbrainz.org/recording/5205fb90-e7b1-4138-bdb3-b2feb671cbd3",
+            "attributes": [],
+            "length_seconds": 179
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "choir-of-york-minster-francis-jackson-good-christian-men-rejoice-2000",
+          "artist": "Choir of York Minster, Francis Jackson",
+          "title": "Good Christian Men, Rejoice",
+          "album": "Christmas Carols from York Minster",
+          "year": 2000,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "57992d06-31c5-497b-a8e6-a99a878c96e9",
+            "url": "https://musicbrainz.org/recording/57992d06-31c5-497b-a8e6-a99a878c96e9",
+            "attributes": [],
+            "length_seconds": 135
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "go-tell-it",
+      "title": "Go, Tell It on the Mountain",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Go, tell it on the mountain, over the hills and everywhere",
+      "text": {
+        "author": "African American spiritual; stanzas John W. Work Jr.",
+        "translator": null,
+        "year": 1907
+      },
+      "tune": {
+        "name": "GO TELL IT",
+        "composer": "African American spiritual",
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Go%2C+tell+it+on+the+mountain%2C+over+the+hills+and+everywhere+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 225,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/225",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "refrain",
+          "n": 1,
+          "first_line": "Go, tell it on the mountain, over the hills and everywhere",
+          "core": true
+        },
+        {
+          "id": "shepherds-watching",
+          "n": 2,
+          "first_line": "While shepherds kept their watching",
+          "core": true
+        },
+        {
+          "id": "feared-trembled",
+          "n": 3,
+          "first_line": "The shepherds feared and trembled",
+          "core": true
+        },
+        {
+          "id": "lowly-manger",
+          "n": 4,
+          "first_line": "Down in a lowly manger",
+          "core": true
+        }
+      ],
+      "verse_notes": "The refrain counts as a verse here because many recordings are refrain-heavy.",
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "simon-garfunkel-go-tell-it-on-the-mountain-1964",
+          "artist": "Simon & Garfunkel",
+          "title": "Go Tell It on the Mountain",
+          "album": "Wednesday Morning, 3 A.M.",
+          "year": 1964,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "i-heard-the-bells",
+      "title": "I Heard the Bells on Christmas Day",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "I heard the bells on Christmas Day",
+      "text": {
+        "author": "Henry Wadsworth Longfellow",
+        "translator": null,
+        "year": 1863
+      },
+      "tune": {
+        "name": "WALTHAM",
+        "composer": "John Baptiste Calkin",
+        "year": 1872
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=I+heard+the+bells+on+Christmas+Day+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 249,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/249",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 585,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/585",
+            "status": "verified",
+            "checked": "2026-12-09",
+            "tune": "WALTHAM"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 584,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/584",
+            "status": "verified",
+            "checked": "2026-12-09",
+            "tune": "CHRISTMAS BELLS"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "christmas-day",
+          "n": 1,
+          "first_line": "I heard the bells on Christmas Day",
+          "core": true
+        },
+        {
+          "id": "day-had-come",
+          "n": 2,
+          "first_line": "I thought how, as the day had come",
+          "core": true
+        },
+        {
+          "id": "ringing-singing",
+          "n": 3,
+          "first_line": "Till ringing, singing on its way",
+          "core": true
+        },
+        {
+          "id": "accursed-mouth",
+          "n": 4,
+          "first_line": "Then from each black, accursed mouth",
+          "core": false
+        },
+        {
+          "id": "earthquake",
+          "n": 5,
+          "first_line": "It was as if an earthquake rent",
+          "core": false
+        },
+        {
+          "id": "despair",
+          "n": 6,
+          "first_line": "And in despair I bowed my head",
+          "core": true
+        },
+        {
+          "id": "pealed-the-bells",
+          "n": 7,
+          "first_line": "Then pealed the bells more loud and deep",
+          "core": true
+        }
+      ],
+      "verse_notes": "Longfellow's two Civil War stanzas are marked optional because hymnals usually drop them. Many modern recordings use other melodies (Johnny Marks 1956; Casting Crowns 2008); coverage is about the text.",
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "bing-crosby-i-heard-the-bells-on-christmas-day-1956",
+          "artist": "Bing Crosby",
+          "title": "I Heard the Bells on Christmas Day",
+          "album": null,
+          "year": 1956,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "notes": "Johnny Marks melody.",
+          "review_attempts": []
+        },
+        {
+          "id": "casting-crowns-i-heard-the-bells-on-christmas-day-2008",
+          "artist": "Casting Crowns",
+          "title": "I Heard the Bells on Christmas Day",
+          "album": "Peace on Earth",
+          "year": 2008,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "notes": "Check for newly written lines and log them as added_material.",
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "once-in-royal",
+      "title": "Once in Royal David's City",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Once in royal David's city",
+      "text": {
+        "author": "Cecil Frances Alexander",
+        "translator": null,
+        "year": 1848
+      },
+      "tune": {
+        "name": "IRBY",
+        "composer": "Henry John Gauntlett",
+        "year": 1849
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Once+in+royal+David%27s+city+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 322,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/322",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 247,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/247",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 608,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/608",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "davids-city",
+          "n": 1,
+          "first_line": "Once in royal David's city",
+          "core": true
+        },
+        {
+          "id": "came-down",
+          "n": 2,
+          "first_line": "He came down to earth from heaven",
+          "core": true
+        },
+        {
+          "id": "wondrous-childhood",
+          "n": 3,
+          "first_line": "And through all his wondrous childhood",
+          "core": true
+        },
+        {
+          "id": "childhoods-pattern",
+          "n": 4,
+          "first_line": "For he is our childhood's pattern",
+          "core": true
+        },
+        {
+          "id": "eyes-at-last",
+          "n": 5,
+          "first_line": "And our eyes at last shall see him",
+          "core": true
+        },
+        {
+          "id": "not-in-that-stable",
+          "n": 6,
+          "first_line": "Not in that poor lowly stable",
+          "core": true
+        }
+      ],
+      "verse_notes": null,
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "choir-of-king-s-college-cambridge-once-in-royal-david-s-city",
+          "artist": "Choir of King's College, Cambridge",
+          "title": "Once in Royal David's City",
+          "album": null,
+          "year": null,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "notes": "Processional hymn of A Festival of Nine Lessons and Carols. Choose one specific year's broadcast or album to review.",
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "in-the-bleak-midwinter",
+      "title": "In the Bleak Midwinter",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "In the bleak midwinter, frosty wind made moan",
+      "text": {
+        "author": "Christina Rossetti",
+        "translator": null,
+        "year": 1872
+      },
+      "tune": {
+        "name": "CRANHAM",
+        "composer": "Gustav Holst",
+        "year": 1906
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=In+the+bleak+midwinter%2C+frosty+wind+made+moan+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": []
+      },
+      "verses": [
+        {
+          "id": "frosty-wind",
+          "n": 1,
+          "first_line": "In the bleak midwinter, frosty wind made moan",
+          "core": true
+        },
+        {
+          "id": "heaven-cannot-hold",
+          "n": 2,
+          "first_line": "Our God, heaven cannot hold him",
+          "core": true
+        },
+        {
+          "id": "enough-for-him",
+          "n": 3,
+          "first_line": "Enough for him, whom cherubim",
+          "core": true
+        },
+        {
+          "id": "angels-archangels",
+          "n": 4,
+          "first_line": "Angels and archangels may have gathered there",
+          "core": true
+        },
+        {
+          "id": "what-can-i-give",
+          "n": 5,
+          "first_line": "What can I give him, poor as I am?",
+          "core": true
+        }
+      ],
+      "verse_notes": "Holst's setting often omits stanza 3.",
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "james-taylor-in-the-bleak-midwinter-2006",
+          "artist": "James Taylor",
+          "title": "In the Bleak Midwinter",
+          "album": "James Taylor at Christmas",
+          "year": 2006,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "lo-how-a-rose",
+      "title": "Lo, How a Rose E'er Blooming",
+      "alt_titles": [],
+      "season": "advent",
+      "first_line": "Lo, how a rose e'er blooming",
+      "text": {
+        "author": "German, 15th-16th c.",
+        "translator": "Theodore Baker",
+        "year": 1894
+      },
+      "tune": {
+        "name": "ES IST EIN' ROS' ENTSPRUNGEN",
+        "composer": "Michael Praetorius (harm.)",
+        "year": 1609
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Lo%2C+how+a+rose+e%27er+blooming+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 305,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/305",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 220,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/220",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 153,
+            "url": "https://singyourpart.app/hymnal/th1961/song/153",
+            "status": "verified",
+            "checked": "2026-12-09",
+            "title_in_hymnal": "Behold, a Branch Is Growing"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 586,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/586",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "rose-blooming",
+          "n": 1,
+          "first_line": "Lo, how a rose e'er blooming",
+          "core": true
+        },
+        {
+          "id": "isaiah",
+          "n": 2,
+          "first_line": "Isaiah 'twas foretold it",
+          "core": true
+        },
+        {
+          "id": "flower-fragrance",
+          "n": 3,
+          "first_line": "This flower, whose fragrance tender",
+          "core": false
+        }
+      ],
+      "verse_notes": null,
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "sting-lo-how-a-rose-eer-blooming-2009",
+          "artist": "Sting",
+          "title": "Lo, How a Rose E’er Blooming",
+          "album": "If on a Winter’s Night…",
+          "year": 2009,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "38b4e489-5a6e-463d-b28c-7f01c27b9296",
+            "url": "https://musicbrainz.org/recording/38b4e489-5a6e-463d-b28c-7f01c27b9296",
+            "attributes": [],
+            "length_seconds": 161
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "charlotte-church-lo-how-a-rose-eer-blooming-2000",
+          "artist": "Charlotte Church",
+          "title": "Lo! How a Rose E’er Blooming",
+          "album": "Dream a Dream",
+          "year": 2000,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "bf8b5f57-d970-488f-ba45-102a3cde8e99",
+            "url": "https://musicbrainz.org/recording/bf8b5f57-d970-488f-ba45-102a3cde8e99",
+            "attributes": [],
+            "length_seconds": 153
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "sufjan-stevens-lo-how-a-rose-eer-blooming-2001",
+          "artist": "Sufjan Stevens",
+          "title": "Lo! How a Rose E’er Blooming",
+          "album": "Noel: Songs for Christmas, Volume I",
+          "year": 2001,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "93758ba0-f8de-4483-a9e3-0c2c30d262b4",
+            "url": "https://musicbrainz.org/recording/93758ba0-f8de-4483-a9e3-0c2c30d262b4",
+            "attributes": [
+              "cover"
+            ],
+            "length_seconds": 202
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "marilyn-horne-mormon-tabernacle-choir-columbia-symphony-orchestra-lo-how-a-rose-eer-blooming-1993",
+          "artist": "Marilyn Horne, Mormon Tabernacle Choir, Columbia Symphony Orchestra",
+          "title": "Lo, How a Rose E’er Blooming",
+          "album": "Memories of Christmas",
+          "year": 1993,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "d5175637-d0ed-4528-a692-3283683ab451",
+            "url": "https://musicbrainz.org/recording/d5175637-d0ed-4528-a692-3283683ab451",
+            "attributes": [],
+            "length_seconds": 259
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "carole-king-lo-how-a-rose-eer-blooming-2011",
+          "artist": "Carole King",
+          "title": "Lo, How a Rose E’Er Blooming",
+          "album": "A Holiday Carole",
+          "year": 2011,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "c73d490f-3fa1-43af-ad8f-43d529873aae",
+            "url": "https://musicbrainz.org/recording/c73d490f-3fa1-43af-ad8f-43d529873aae",
+            "attributes": [
+              "cover"
+            ],
+            "length_seconds": 151
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "the-cathedral-singers-richard-proulx-lo-how-a-rose-eer-blooming-2003",
+          "artist": "The Cathedral Singers, Richard Proulx",
+          "title": "Lo How a Rose E’er Blooming",
+          "album": "Catholic Christmas Classics",
+          "year": 2003,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "e1e0765a-68df-4758-a1fc-665a1d34de2f",
+            "url": "https://musicbrainz.org/recording/e1e0765a-68df-4758-a1fc-665a1d34de2f",
+            "attributes": [],
+            "length_seconds": 176
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "let-all-mortal-flesh",
+      "title": "Let All Mortal Flesh Keep Silence",
+      "alt_titles": [],
+      "season": "advent",
+      "first_line": "Let all mortal flesh keep silence",
+      "text": {
+        "author": "Liturgy of St. James",
+        "translator": "Gerard Moultrie",
+        "year": 1864
+      },
+      "tune": {
+        "name": "PICARDY",
+        "composer": "Traditional French",
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Let+all+mortal+flesh+keep+silence+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 292,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/292",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 215,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/215",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 564,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/564",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "keep-silence",
+          "n": 1,
+          "first_line": "Let all mortal flesh keep silence",
+          "core": true
+        },
+        {
+          "id": "king-of-kings",
+          "n": 2,
+          "first_line": "King of kings, yet born of Mary",
+          "core": true
+        },
+        {
+          "id": "rank-on-rank",
+          "n": 3,
+          "first_line": "Rank on rank the host of heaven",
+          "core": true
+        },
+        {
+          "id": "six-winged",
+          "n": 4,
+          "first_line": "At his feet the six-wingèd seraph",
+          "core": true
+        }
+      ],
+      "verse_notes": null,
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "bifrost-arts-feat-elin-smith-let-all-mortal-flesh-2009",
+          "artist": "Bifrost Arts feat. Elin Smith",
+          "title": "Let All Mortal Flesh",
+          "album": "Salvation Is Created: A Christmas Record From Bifrost Arts",
+          "year": 2009,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "b213288f-2f4e-40d2-a175-8c15f1e5fcd3",
+            "url": "https://musicbrainz.org/recording/b213288f-2f4e-40d2-a175-8c15f1e5fcd3",
+            "attributes": [],
+            "length_seconds": 215
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "the-cambridge-singers-john-rutter-let-all-mortal-flesh-keep-silence-1995",
+          "artist": "The Cambridge Singers, John Rutter",
+          "title": "Let all mortal flesh keep silence",
+          "album": "Images of Christ",
+          "year": 1995,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "7e70d917-598d-4672-9d1b-4ff38959b4e4",
+            "url": "https://musicbrainz.org/recording/7e70d917-598d-4672-9d1b-4ff38959b4e4",
+            "attributes": [],
+            "length_seconds": 203
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "choir-of-kings-college-cambridge-let-all-mortal-flesh-keep-silence-2001",
+          "artist": "Choir of King’s College, Cambridge",
+          "title": "Let All Mortal Flesh Keep Silence",
+          "album": "Best Hymns 100",
+          "year": 2001,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "8706bba5-7271-4eb0-a162-3558d4ed16b2",
+            "url": "https://musicbrainz.org/recording/8706bba5-7271-4eb0-a162-3558d4ed16b2",
+            "attributes": [],
+            "length_seconds": 249
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "choir-of-westminster-abbey-james-odonnell-robert-quinney-let-all-mortal-flesh-keep-silence-2014",
+          "artist": "Choir of Westminster Abbey, James O’Donnell, Robert Quinney",
+          "title": "Let All Mortal Flesh Keep Silence",
+          "album": "Rejoice, the Lord Is King!",
+          "year": 2014,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "0b3433e2-6ff2-4b45-b80c-6f34db1ac393",
+            "url": "https://musicbrainz.org/recording/0b3433e2-6ff2-4b45-b80c-6f34db1ac393",
+            "attributes": [],
+            "length_seconds": 167
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "john-ferguson-st-olaf-cantorei-let-all-mortal-flesh-1997",
+          "artist": "John Ferguson, St. Olaf Cantorei",
+          "title": "Let All Mortal Flesh",
+          "album": "Christmas at St. Olaf, Vol. VII: Dawn of Redeeming Grace",
+          "year": 1997,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "868bf8b5-d572-46a9-a2ed-e5090756cc83",
+            "url": "https://musicbrainz.org/recording/868bf8b5-d572-46a9-a2ed-e5090756cc83",
+            "attributes": [
+              "live"
+            ],
+            "length_seconds": 165
+          },
+          "source": "musicbrainz",
+          "notes": "MusicBrainz marks this as a live recording.",
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "while-shepherds-watched",
+      "title": "While Shepherds Watched Their Flocks",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "While shepherds watched their flocks by night",
+      "text": {
+        "author": "Nahum Tate",
+        "translator": null,
+        "year": 1700
+      },
+      "tune": {
+        "name": "CHRISTMAS / WINCHESTER OLD",
+        "composer": "arr. from G. F. Handel / Este's Psalter",
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=While+shepherds+watched+their+flocks+by+night+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 310,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/310",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 239,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/239",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 156,
+            "url": "https://singyourpart.app/hymnal/th1961/song/156",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 569,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/569",
+            "status": "verified",
+            "checked": "2026-12-09",
+            "tune": "OTFORD"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "flocks-by-night",
+          "n": 1,
+          "first_line": "While shepherds watched their flocks by night",
+          "core": true
+        },
+        {
+          "id": "fear-not",
+          "n": 2,
+          "first_line": "\"Fear not,\" said he, for mighty dread",
+          "core": true
+        },
+        {
+          "id": "davids-town",
+          "n": 3,
+          "first_line": "\"To you, in David's town, this day\"",
+          "core": true
+        },
+        {
+          "id": "heavenly-babe",
+          "n": 4,
+          "first_line": "\"The heavenly Babe you there shall find\"",
+          "core": true
+        },
+        {
+          "id": "seraph",
+          "n": 5,
+          "first_line": "Thus spake the seraph, and forthwith",
+          "core": true
+        },
+        {
+          "id": "all-glory",
+          "n": 6,
+          "first_line": "\"All glory be to God on high\"",
+          "core": true
+        }
+      ],
+      "verse_notes": null,
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "choir-of-kings-college-cambridge-sir-david-willcocks-while-shepherds-watched-1990",
+          "artist": "Choir of King’s College, Cambridge, Sir David Willcocks",
+          "title": "While Shepherds Watched",
+          "album": "The World of Christmas",
+          "year": 1990,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "afc138c4-ed7b-44d2-81da-7b4dd6e13a60",
+            "url": "https://musicbrainz.org/recording/afc138c4-ed7b-44d2-81da-7b4dd6e13a60",
+            "attributes": [],
+            "length_seconds": 192
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "the-sixteen-while-shepherds-watched-their-flocks-by-night-1991",
+          "artist": "The Sixteen",
+          "title": "While Shepherds Watched Their Flocks by Night",
+          "album": "A Traditional Christmas Collection",
+          "year": 1991,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "7febb709-659a-4b1c-900f-d341bea65556",
+            "url": "https://musicbrainz.org/recording/7febb709-659a-4b1c-900f-d341bea65556",
+            "attributes": [],
+            "length_seconds": 157
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "andrew-parrott-the-taverner-choir-consort-and-players-while-shepherds-watched-their-flocks-by-night-1993",
+          "artist": "Andrew Parrott, The Taverner Choir, Consort & Players",
+          "title": "While Shepherds Watched Their Flocks by Night",
+          "album": "The Carol Albums: Seven Centuries Of Christmas Music",
+          "year": 1993,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "d6862222-8c53-4fd8-8604-f9a27fb880d8",
+            "url": "https://musicbrainz.org/recording/d6862222-8c53-4fd8-8604-f9a27fb880d8",
+            "attributes": [],
+            "length_seconds": 144
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "choir-of-york-minster-francis-jackson-while-shepherds-watched-their-flocks-1990",
+          "artist": "Choir of York Minster, Francis Jackson",
+          "title": "While Shepherds Watched Their Flocks",
+          "album": "On Christmas Night",
+          "year": 1990,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "09f52e86-1a6d-4fd2-99eb-0ab5c8409dbc",
+            "url": "https://musicbrainz.org/recording/09f52e86-1a6d-4fd2-99eb-0ab5c8409dbc",
+            "attributes": [],
+            "length_seconds": 161
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "the-blossom-street-singers-while-shepherds-watched-their-flocks-by-night-2010",
+          "artist": "The Blossom Street Singers",
+          "title": "While Shepherds Watched Their Flocks by Night",
+          "album": "The Days of Christmas Past",
+          "year": 2010,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "3349d13c-ea64-4a19-b80f-4086b38cb02a",
+            "url": "https://musicbrainz.org/recording/3349d13c-ea64-4a19-b80f-4086b38cb02a",
+            "attributes": [],
+            "length_seconds": 126
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "tonus-peregrinus-while-shepherds-watched-2004",
+          "artist": "Tonus Peregrinus",
+          "title": "While Shepherds Watched",
+          "album": "The Naxos Book of Carols",
+          "year": 2004,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "182981e3-d2cc-49a3-8ef7-74faf76626fd",
+            "url": "https://musicbrainz.org/recording/182981e3-d2cc-49a3-8ef7-74faf76626fd",
+            "attributes": [],
+            "length_seconds": 154
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "as-with-gladness",
+      "title": "As With Gladness Men of Old",
+      "alt_titles": [],
+      "season": "epiphany",
+      "first_line": "As with gladness men of old",
+      "text": {
+        "author": "William Chatterton Dix",
+        "translator": null,
+        "year": 1860
+      },
+      "tune": {
+        "name": "DIX",
+        "composer": "Conrad Kocher",
+        "year": 1838
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=As+with+gladness+men+of+old+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 320,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/320",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 154,
+            "url": "https://singyourpart.app/hymnal/th1961/song/154",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 600,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/600",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "men-of-old",
+          "n": 1,
+          "first_line": "As with gladness men of old",
+          "core": true
+        },
+        {
+          "id": "joyful-steps",
+          "n": 2,
+          "first_line": "As with joyful steps they sped",
+          "core": true
+        },
+        {
+          "id": "gifts-most-rare",
+          "n": 3,
+          "first_line": "As they offered gifts most rare",
+          "core": true
+        },
+        {
+          "id": "every-day",
+          "n": 4,
+          "first_line": "Holy Jesus, every day",
+          "core": true
+        },
+        {
+          "id": "heavenly-country",
+          "n": 5,
+          "first_line": "In the heavenly country bright",
+          "core": true
+        }
+      ],
+      "verse_notes": null,
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "tewkesbury-abbey-choir-as-with-gladness-men-of-old-1994",
+          "artist": "Tewkesbury Abbey Choir",
+          "title": "As with Gladness Men of Old",
+          "album": "Englantilaisia joululauluja / Engelska julsånger / Christmas Carols",
+          "year": 1994,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "d35bd3c6-7642-4b18-9297-98fca86981ca",
+            "url": "https://musicbrainz.org/recording/d35bd3c6-7642-4b18-9297-98fca86981ca",
+            "attributes": [],
+            "length_seconds": 172
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "guildford-cathedral-choir-as-with-gladness-men-of-old-1980",
+          "artist": "Guildford Cathedral Choir",
+          "title": "As with Gladness Men of Old",
+          "album": "Festival of Carols – 20 Christmas Favourites",
+          "year": 1980,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "f9f31566-4d33-4a00-87e7-df586c52938f",
+            "url": "https://musicbrainz.org/recording/f9f31566-4d33-4a00-87e7-df586c52938f",
+            "attributes": [],
+            "length_seconds": 201
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "choir-of-clare-college-cambridge-as-with-gladness-men-of-old-2016",
+          "artist": "Choir of Clare College, Cambridge",
+          "title": "As with gladness men of old",
+          "album": "Mater ora filium: Music for Epiphany",
+          "year": 2016,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "0dd505b2-b9a6-449e-8f64-21d541d961ea",
+            "url": "https://musicbrainz.org/recording/0dd505b2-b9a6-449e-8f64-21d541d961ea",
+            "attributes": [],
+            "length_seconds": 188
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "wells-cathedral-choir-as-with-gladness-men-of-old-1996",
+          "artist": "Wells Cathedral Choir",
+          "title": "As With Gladness Men of Old",
+          "album": null,
+          "year": 1996,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "013706ea-57fc-4478-98ca-894cb5333d86",
+            "url": "https://musicbrainz.org/recording/013706ea-57fc-4478-98ca-894cb5333d86",
+            "attributes": [],
+            "length_seconds": 171
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "choir-of-holy-cross-crediton-as-with-gladness-men-of-old-2001",
+          "artist": "Choir of Holy Cross, Crediton",
+          "title": "As with gladness, men of old",
+          "album": "Christmas to Candlemas",
+          "year": 2001,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "b0cf096b-b749-4224-8108-b99028a3f864",
+            "url": "https://musicbrainz.org/recording/b0cf096b-b749-4224-8108-b99028a3f864",
+            "attributes": [],
+            "length_seconds": 149
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "infant-holy",
+      "title": "Infant Holy, Infant Lowly",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Infant holy, infant lowly",
+      "text": {
+        "author": "Polish carol",
+        "translator": "Edith M. G. Reed",
+        "year": 1921
+      },
+      "tune": {
+        "name": "W ŻŁOBIE LEŻY",
+        "composer": "Polish carol",
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Infant+holy%2C+infant+lowly+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 321,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/321",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 250,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/250",
+            "status": "unavailable",
+            "checked": "2026-12-09",
+            "notes": "The app shows: the copyright holder has not yet granted permission."
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "infant-lowly",
+          "n": 1,
+          "first_line": "Infant holy, infant lowly",
+          "core": true
+        },
+        {
+          "id": "flocks-sleeping",
+          "n": 2,
+          "first_line": "Flocks were sleeping, shepherds keeping",
+          "core": true
+        }
+      ],
+      "verse_notes": null,
+      "text_status": "draft",
+      "recordings": [
+        {
+          "id": "cara-dillon-infant-holy-infant-lowly-2016",
+          "artist": "Cara Dillon",
+          "title": "Infant Holy, Infant Lowly",
+          "album": "Upon a Winter's Night",
+          "year": 2016,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "c99c03fa-32ae-4ced-8b40-fdc2cd7857f1",
+            "url": "https://musicbrainz.org/recording/c99c03fa-32ae-4ced-8b40-fdc2cd7857f1",
+            "attributes": [],
+            "length_seconds": 228
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "kathleen-battle-christopher-parkening-infant-holy-infant-lowly-1996",
+          "artist": "Kathleen Battle, Christopher Parkening",
+          "title": "Infant Holy, Infant Lowly",
+          "album": "Angels’ Glory",
+          "year": 1996,
+          "type": "vocal",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "8413dcd6-01c0-4867-b5c8-5e694dda9c3a",
+            "url": "https://musicbrainz.org/recording/8413dcd6-01c0-4867-b5c8-5e694dda9c3a",
+            "attributes": [],
+            "length_seconds": 196
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "choir-of-kings-college-cambridge-infant-holy-infant-lowly-1994",
+          "artist": "Choir of King’s College, Cambridge",
+          "title": "Infant Holy, Infant Lowly",
+          "album": "Christmas Carols",
+          "year": 1994,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "eaef5d2f-d657-4405-bfe1-ff8f9796042b",
+            "url": "https://musicbrainz.org/recording/eaef5d2f-d657-4405-bfe1-ff8f9796042b",
+            "attributes": [],
+            "length_seconds": 107
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "the-cathedral-singers-richard-proulx-infant-holy-infant-lowly-2003",
+          "artist": "The Cathedral Singers, Richard Proulx",
+          "title": "Infant Holy, Infant Lowly",
+          "album": "Catholic Christmas Classics",
+          "year": 2003,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "b6d0e894-448a-4c90-b6c2-f009a0d10a78",
+            "url": "https://musicbrainz.org/recording/b6d0e894-448a-4c90-b6c2-f009a0d10a78",
+            "attributes": [],
+            "length_seconds": 113
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "vocalessence-ensemble-singers-philip-brunelle-infant-holy-infant-lowly-1995",
+          "artist": "VocalEssence Ensemble Singers, Philip Brunelle",
+          "title": "Infant Holy, Infant Lowly",
+          "album": "Welcome Christmas!",
+          "year": 1995,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "5846ceaf-1cbf-4a59-ad76-d80ad57b5168",
+            "url": "https://musicbrainz.org/recording/5846ceaf-1cbf-4a59-ad76-d80ad57b5168",
+            "attributes": [],
+            "length_seconds": 117
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        },
+        {
+          "id": "choir-of-trinity-church-wall-street-owen-burdick-infant-holy-infant-lowly-2001",
+          "artist": "Choir of Trinity Church, Wall Street, Owen Burdick",
+          "title": "Infant Holy, Infant Lowly",
+          "album": "Christmas at Trinity",
+          "year": 2001,
+          "type": "choir",
+          "verses_sung": null,
+          "partial_verses": [],
+          "added_material": null,
+          "status": "unreviewed",
+          "evidence": null,
+          "reviewed_by": [],
+          "last_checked": null,
+          "links": {},
+          "musicbrainz": {
+            "recording": "e15efdea-fee1-4171-89fa-0eaf0fd6a523",
+            "url": "https://musicbrainz.org/recording/e15efdea-fee1-4171-89fa-0eaf0fd6a523",
+            "attributes": [],
+            "length_seconds": 123
+          },
+          "source": "musicbrainz",
+          "review_attempts": []
+        }
+      ]
+    },
+    {
+      "id": "thou-didst-leave-thy-throne",
+      "title": "Thou Didst Leave Thy Throne",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Thou didst leave thy throne and thy kingly crown",
+      "text": {
+        "author": "Emily E. S. Elliott",
+        "translator": null,
+        "year": 1864
+      },
+      "tune": {
+        "name": "MARGARET",
+        "composer": "Timothy R. Matthews",
+        "year": 1876
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Thou+didst+leave+thy+throne+and+thy+kingly+crown+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 259,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/259",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "kingly-crown",
+          "n": 1,
+          "first_line": "Thou didst leave thy throne and thy kingly crown",
+          "core": true
+        },
+        {
+          "id": "heavens-arches",
+          "n": 2,
+          "first_line": "Heaven's arches rang when the angels sang",
+          "core": true
+        },
+        {
+          "id": "foxes-found-rest",
+          "n": 3,
+          "first_line": "The foxes found rest, and the birds their nest",
+          "core": true
+        },
+        {
+          "id": "living-word",
+          "n": 4,
+          "first_line": "Thou camest, O Lord, with the living word",
+          "core": true
+        },
+        {
+          "id": "heavens-shall-ring",
+          "n": 5,
+          "first_line": "When the heavens shall ring, and the angels sing",
+          "core": true
+        }
+      ],
+      "verse_notes": null,
+      "text_status": "draft",
+      "recordings": []
+    }
+  ]
+}

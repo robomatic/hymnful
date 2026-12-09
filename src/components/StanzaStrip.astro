@@ -1,0 +1,42 @@
+---
+// One mark per verse in hymnal order. See the stanza strip rules in global.css.
+interface Props {
+  verses: { id: string; n: number; core: boolean }[];
+  sung?: string[];
+  partial?: string[];
+  checked?: boolean;
+  size?: "small" | "normal";
+  label?: string;
+}
+const { verses, sung = [], partial = [], checked = true, size = "normal", label } = Astro.props;
+const sungSet = new Set(sung);
+const partSet = new Set(partial);
+const sungNs = verses.filter((v) => sungSet.has(v.id)).map((v) => v.n);
+const partNs = verses.filter((v) => partSet.has(v.id) && !sungSet.has(v.id)).map((v) => v.n);
+const list = (ns) => (ns.length > 1 ? `${ns.slice(0, -1).join(", ")} and ${ns.at(-1)}` : String(ns[0]));
+const aria =
+  label ??
+  (!checked
+    ? `${verses.length} verses, not checked yet`
+    : [
+        sungNs.length ? `sings verse${sungNs.length > 1 ? "s" : ""} ${list(sungNs)}` : "sings no full verses",
+        partNs.length ? `partly sings ${list(partNs)}` : null,
+        `of ${verses.length}`,
+      ]
+        .filter(Boolean)
+        .join(", "));
+const cls = ["strip", size === "small" && "small", !checked && "unchecked"].filter(Boolean).join(" ");
+---
+<span class={cls} role="img" aria-label={aria}>
+  {verses.map((v) => (
+    <span
+      class:list={[
+        "mark",
+        !v.core && "optional",
+        checked && sungSet.has(v.id) && "sung",
+        checked && !sungSet.has(v.id) && partSet.has(v.id) && "partial",
+      ]}
+      aria-hidden="true"
+    >{v.n}</span>
+  ))}
+</span>

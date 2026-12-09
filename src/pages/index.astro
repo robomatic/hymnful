@@ -1,0 +1,245 @@
+---
+import Base from "../layouts/Base.astro";
+import StanzaStrip from "../components/StanzaStrip.astro";
+import { hymns, SEASONS } from "../lib/data.js";
+
+const groups = SEASONS.map((s) => ({
+  ...s,
+  hymns: hymns.filter((h) => h.season === s.id).sort((a, b) => a.title.localeCompare(b.title)),
+})).filter((g) => g.hymns.length);
+
+const DEV = import.meta.env.DEV;
+const triedHymns = hymns.filter((h) => h.attempts.tried > 0);
+const failedTotal = hymns.reduce((n, h) => n + h.attempts.failed, 0);
+const triedTotal = hymns.reduce((n, h) => n + h.attempts.tried, 0);
+
+const searchText = (h) =>
+  [h.title, ...h.alt_titles, ...h.verses.map((v) => v.first_line), h.text.author, h.text.translator, h.tune.name, ...h.recordings.map((r) => r.artist)]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+---
+<Base>
+  <section class="intro">
+    <h1>Christmas hymns, verse by verse</h1>
+    <p class="lede">
+      Find a hymn, read every verse, practice your part, and see how much of the hymn each recording actually sings.
+    </p>
+  </section>
+
+  <form class="finder" role="search" onsubmit="return false">
+    <label class="visually-hidden" for="q">Search hymns, lines or artists</label>
+    <input id="q" type="search" placeholder="Search titles, lines or artists" autocomplete="off" />
+    <fieldset class="seasons">
+      <legend class="visually-hidden">Season</legend>
+      <button type="button" data-season="all" aria-pressed="true">All seasons</button>
+      {SEASONS.map((s) => (
+        <button type="button" data-season={s.id} aria-pressed="false" class={`season season--${s.id}`}>{s.name}</button>
+      ))}
+    </fieldset>
+  </form>
+
+  {DEV && (
+    <div class="dev-banner" data-dev>
+      <p>
+        <strong>Curator view</strong> (only in <code>npm run dev</code>). {triedHymns.length} of {hymns.length} hymns have review attempts:
+        {" "}{triedTotal} recordings tried, {failedTotal} failed.
+      </p>
+      <label><input type="checkbox" id="dev-only" /> Show only hymns with review attempts</label>
+    </div>
+  )}
+
+  <p class="key" aria-hidden="true">
+    <span class="strip small"><span class="mark sung">1</span></span> sung
+    <span class="strip small"><span class="mark partial">2</span></span> partly sung
+    <span class="strip small"><span class="mark optional">3</span></span> verse only some hymnals print
+  </p>
+
+  {groups.map((g) => (
+    <section class="group" data-group={g.id}>
+      <header class="group-head">
+        <h2 class={`season season--${g.id}`}>{g.name}</h2>
+        <p>{g.blurb}</p>
+      </header>
+      <ol class="index" role="list">
+        {g.hymns.map((h) => (
+          <li class="entry" data-search={searchText(h)} data-season={h.season} data-attempts={h.attempts.tried}>
+            <a class="entry-link" href={`/hymns/${h.id}`}>
+              <span class="entry-line">
+                <span class="entry-title">{h.title}</span>
+                <span class="leader" aria-hidden="true"></span>
+                <StanzaStrip
+                  verses={h.verses}
+                  sung={h.best?.sung}
+                  partial={h.best?.partial}
+                  checked={Boolean(h.best)}
+                  size="small"
+                  label={h.best ? `Most complete recording sings ${h.best.coverage.label}` : `${h.coreCount} verses`}
+                />
+              </span>
+              <span class="entry-first">{h.first_line}</span>
+              <span class="entry-count">
+                {h.recordings.length === 0 ? "No recordings listed yet" : `${h.recordings.length} recording${h.recordings.length > 1 ? "s" : ""}`}
+              </span>
+              {DEV && h.attempts.tried > 0 && (
+                <span class:list={["dev-chip", h.attempts.failed ? "dev-chip-fail" : "dev-chip-ok"]} data-dev>
+                  Reviews: {h.attempts.tried} tried{h.attempts.failed ? `, ${h.attempts.failed} failed` : ""}{h.attempts.ok ? `, ${h.attempts.ok} with a result` : ""}
+                </span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+
+  <div class="empty" id="no-results" hidden>
+    <p>No hymn matches that search.</p>
+    <p>Try a few words from the first line, or clear the season filter.</p>
+  </div>
+</Base>
+
+<script>
+  const q = document.getElementById("q") as HTMLInputElement;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>(".seasons button")];
+  const entries = [...document.querySelectorAll<HTMLElement>(".entry")];
+  const groups = [...document.querySelectorAll<HTMLElement>(".group")];
+  const empty = document.getElementById("no-results")!;
+  const devOnly = document.getElementById("dev-only") as HTMLInputElement | null;
+  let season = "all";
+
+  function apply() {
+    const terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const e of entries) {
+      const ok = (season === "all" || e.dataset.season === season) && terms.every((t) => e.dataset.search!.includes(t)) && (!devOnly?.checked || e.dataset.attempts !== "0");
+      e.hidden = !ok;
+      if (ok) shown++;
+    }
+    for (const g of groups) g.hidden = !g.querySelector(".entry:not([hidden])");
+    empty.hidden = shown > 0;
+  }
+
+  q.addEventListener("input", apply);
+  devOnly?.addEventListener("change", apply);
+  for (const b of buttons) {
+    b.addEventListener("click", () => {
+      season = b.dataset.season!;
+      for (const o of buttons) o.setAttribute("aria-pressed", String(o === b));
+      apply();
+    });
+  }
+  const initial = new URLSearchParams(location.search).get("q");
+  if (initial) { q.value = initial; apply(); }
+</script>
+
+<style>
+  .intro h1 {
+    font-size: var(--step-5);
+    max-width: 17ch;
+    letter-spacing: -0.01em;
+  }
+  .finder {
+    margin: 2.2rem 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.5rem;
+    align-items: center;
+  }
+  .finder input {
+    flex: 1 1 22rem;
+    max-width: 34rem;
+    padding: 0.75rem 1rem;
+    font: inherit;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1.5px solid var(--ink-soft);
+    border-radius: 3px;
+  }
+  .finder input::placeholder { color: #767c95; }
+  .seasons { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .seasons button {
+    font: inherit;
+    font-size: var(--step--1);
+    padding: 0.4rem 0.8rem;
+    border: 1.5px solid var(--rule);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .seasons button.season { color: var(--season); }
+  .seasons button[aria-pressed="true"] { border-color: currentColor; background: var(--paper); font-weight: 700; }
+  .seasons button[data-season="all"][aria-pressed="true"] { border-color: var(--ink); }
+
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.5rem;
+    color: var(--ink-soft);
+    font-size: var(--step--1);
+    margin: 0 0 2.5rem;
+  }
+  .key .strip + * { margin-right: 0.8rem; }
+  .key .strip { margin-left: 0.6rem; }
+  .key .strip:first-child { margin-left: 0; }
+
+  .group + .group { margin-top: 3.2rem; }
+  .group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.2rem; margin-bottom: 0.6rem; }
+  .group-head h2 { font-family: var(--serif); font-size: var(--step-3); }
+  .group-head h2::before { width: 0.4em; height: 0.4em; }
+  .group-head p { margin: 0; color: var(--ink-soft); font-size: var(--step--1); }
+
+  .index { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
+  .entry { border-bottom: 1px solid var(--rule); }
+  .entry-link {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 1.5rem;
+    padding: 0.85rem 0.25rem;
+    text-decoration: none;
+  }
+  .entry-link:hover { background: var(--paper); }
+  .entry-link:hover .entry-title { text-decoration: underline; text-decoration-color: var(--gilt); }
+  .entry-line { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 0.6rem; }
+  .entry-title { font-family: var(--serif); font-size: var(--step-2); line-height: 1.15; }
+  .leader { flex: 1; border-bottom: 2px dotted var(--rule); transform: translateY(-0.3em); min-width: 1.5rem; }
+  .entry-first { font-family: var(--serif); font-style: italic; color: var(--ink-soft); margin-top: 0.15rem; }
+  .entry-count { font-size: var(--step--1); color: var(--ink-soft); align-self: end; text-align: right; }
+
+  /* Curator-only marks: deliberately off-palette (see DevAttempts.astro). */
+  .dev-banner {
+    margin: 0 0 1.6rem;
+    padding: 0.7rem 1rem;
+    border: 1.5px dashed #b0306a;
+    border-radius: 3px;
+    background: #fdf2f7;
+    color: #7d1f4b;
+    font-size: var(--step--1);
+    max-width: 44rem;
+  }
+  .dev-banner p { margin: 0 0 0.35rem; }
+  .dev-banner code { font-size: 0.95em; }
+  .dev-banner label { display: inline-flex; gap: 0.4rem; align-items: center; cursor: pointer; }
+  .dev-chip {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 0.35rem;
+    padding: 0.1rem 0.5rem;
+    border: 1.5px dashed #b0306a;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    color: #b0306a;
+    background: #fdf2f7;
+  }
+  .dev-chip-ok { border-color: #1f6b43; color: #1f6b43; background: #eef8f1; }
+
+  @media (max-width: 36rem) {
+    .entry-line { flex-wrap: wrap; }
+    .leader { display: none; }
+    .entry-line .strip { flex-basis: 100%; }
+    .entry-link { grid-template-columns: 1fr; }
+    .entry-count { text-align: left; }
+  }
+</style>

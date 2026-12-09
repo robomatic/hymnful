@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import RecordingRow from "../components/RecordingRow.astro";
+import { hymns } from "../lib/data.js";
+
+const complete = hymns
+  .map((h) => ({ hymn: h, recs: h.recordings.filter((r) => r.coverage?.ratio === 1) }))
+  .filter((x) => x.recs.length);
+---
+<Base title="Most complete recordings" description="Recordings that sing every verse of a Christmas hymn.">
+  <h1>Every verse, start to finish</h1>
+  <p class="lede">
+    Most recordings drop a verse or two. These sing every verse that most hymnals print.
+  </p>
+
+  {complete.length === 0 ? (
+    <div class="empty" style="margin-top:2rem">
+      <p>No recordings have been checked all the way through yet, so this list is empty for now.</p>
+      <p>It fills in as people listen and mark which verses each recording sings. <a href="/about#contribute">Help check a recording</a>.</p>
+    </div>
+  ) : (
+    complete.map(({ hymn, recs }) => (
+      <section class="block">
+        <h2><a href={`/hymns/${hymn.id}`}>{hymn.title}</a></h2>
+        <ol class="list" role="list">
+          {recs.map((r) => <RecordingRow rec={r} hymn={hymn} show="artist" />)}
+        </ol>
+      </section>
+    ))
+  )}
+</Base>
+
+<style>
+  h1 { font-size: var(--step-5); max-width: 14ch; }
+  .block { margin-top: 2.8rem; max-width: var(--measure); }
+  .block h2 { font-size: var(--step-3); }
+  .block h2 a { text-decoration: none; }
+  .list { list-style: none; margin: 0.8rem 0 0; padding: 0; border-top: 1.5px solid var(--ink); }
+</style>

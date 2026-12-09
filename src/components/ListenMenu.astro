@@ -1,0 +1,127 @@
+---
+// Split button: the main part opens the listener's chosen platform (set in the
+// header, remembered in this browser); the chevron lists every platform.
+// Server-rendered for YouTube; the script in Base.astro swaps to the saved choice.
+import { listenLinks, DEFAULT_PLATFORM } from "../lib/platforms.js";
+
+interface Props {
+  rec: any;
+}
+const { rec } = Astro.props;
+const links = listenLinks(rec);
+const first = links.find((l) => l.id === DEFAULT_PLATFORM) ?? links[0];
+const verb = (l) => (l.direct ? "Listen on" : "Find on");
+const what = `${rec.artist}, “${rec.title}”`;
+---
+<div class="listen" data-listen data-links={JSON.stringify(links.map(({ id, name, url, direct }) => ({ id, name, url, direct })))}>
+  <a class="listen-main" href={first.url} target="_blank" rel="noopener" data-main data-direct={String(first.direct)}>
+    <svg class="listen-glyph" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" /></svg>
+    <span data-label>{verb(first)} {first.name}</span>
+    <span class="visually-hidden">: {what} (opens in a new tab)</span>
+  </a>
+  <details class="split-more listen-more">
+    <summary aria-label={`Choose where to listen to ${what}`}>
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+    </summary>
+    <ul class="listen-menu" role="list">
+      {links.map((l) => (
+        <li>
+          <a href={l.url} target="_blank" rel="noopener" data-platform={l.id}>
+            <span class="lm-name">{l.name}</span>
+            <span class="lm-kind">{l.direct ? "Opens this recording" : "Searches for it"}</span>
+            <span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </li>
+      ))}
+      <li class="lm-foot">Change your default with “Listen on” at the top of the page.</li>
+    </ul>
+  </details>
+</div>
+
+<style>
+  .listen {
+    position: relative;
+    display: inline-flex;
+    align-items: stretch;
+    margin-top: 0.55rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    background: var(--paper);
+    width: fit-content;
+  }
+  .listen-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.32rem 0.7rem 0.32rem 0.6rem;
+    font-size: var(--step--1);
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .listen-main[data-direct="false"] { font-weight: 400; }
+  .listen-glyph { width: 0.7rem; height: 0.7rem; fill: var(--gilt-deep); }
+  .listen-main:hover { background: var(--ink); color: var(--paper); }
+  .listen-main:hover .listen-glyph { fill: var(--gilt); }
+
+  .listen-more { position: static; display: flex; }
+  .listen-more summary {
+    list-style: none;
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    border-left: 1.5px solid var(--ink);
+    cursor: pointer;
+  }
+  .listen-more summary::-webkit-details-marker { display: none; }
+  .listen-more summary svg { width: 0.75rem; height: 0.75rem; fill: none; stroke: var(--ink); stroke-width: 1.6; }
+  .listen-more summary:hover { background: var(--ink); }
+  .listen-more summary:hover svg { stroke: var(--paper); }
+  .listen-more[open] summary { background: var(--ink); }
+  .listen-more[open] summary svg { stroke: var(--paper); }
+
+  .listen-menu {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: -1.5px;
+    z-index: 20;
+    min-width: 15rem;
+    margin: 0;
+    padding: 0.3rem 0;
+    list-style: none;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    box-shadow: 0 10px 24px -12px rgba(30, 37, 71, 0.45);
+  }
+  .listen-menu a {
+    display: grid;
+    grid-template-columns: 1.1rem 1fr;
+    column-gap: 0.4rem;
+    padding: 0.45rem 0.9rem 0.45rem 0.6rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .listen-menu a::before {
+    content: "";
+    grid-row: 1 / span 2;
+    align-self: center;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-left: 0.25rem;
+    border-radius: 50%;
+  }
+  .listen-menu a[aria-current="true"]::before { background: var(--gilt); }
+  .listen-menu a:hover, .listen-menu a:focus-visible { background: var(--frost); outline-offset: -3px; }
+  .lm-name { font-weight: 500; }
+  .lm-kind { grid-column: 2; font-size: var(--step--1); color: var(--ink-soft); }
+  .listen-menu a[aria-current="true"] .lm-kind::after { content: ", your default"; color: var(--gilt-deep); }
+
+  .lm-foot {
+    margin: 0.3rem 0 0;
+    padding: 0.5rem 0.9rem 0.35rem;
+    border-top: 1px solid var(--rule);
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+</style>

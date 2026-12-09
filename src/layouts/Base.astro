@@ -1,0 +1,152 @@
+---
+import "@fontsource/im-fell-english/400.css";
+import "@fontsource/im-fell-english/400-italic.css";
+import "@fontsource/im-fell-english-sc/400.css";
+import "@fontsource/alegreya-sans/400.css";
+import "@fontsource/alegreya-sans/400-italic.css";
+import "@fontsource/alegreya-sans/500.css";
+import "@fontsource/alegreya-sans/700.css";
+import "../styles/global.css";
+import { stats } from "../lib/data.js";
+import { PLATFORMS, DEFAULT_PLATFORM } from "../lib/platforms.js";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title,
+  description = "Every traditional Christmas hymn, with all its verses, a way to practice your part, and the artists who recorded it.",
+} = Astro.props;
+const fullTitle = title ? `${title} | Christmas Hymns` : "Christmas Hymns";
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const nav = [
+  { href: "/", label: "Hymns" },
+  { href: "/artists", label: "Artists" },
+  { href: "/most-complete", label: "Most complete" },
+  { href: "/about", label: "How coverage works" },
+];
+const isCurrent = (href) => (href === "/" ? path === "/" || path.startsWith("/hymns") : path.startsWith(href));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#1e2547" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href="/">Christmas Hymns</a>
+        <nav class="site-nav" aria-label="Main">
+          <ul>
+            {nav.map((n) => (
+              <li><a href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <label class="listen-pref">
+          <span>Listen on</span>
+          <select id="listen-pref" aria-describedby="listen-pref-note">
+            {PLATFORMS.map((p) => <option value={p.id} selected={p.id === DEFAULT_PLATFORM}>{p.name}</option>)}
+          </select>
+          <span id="listen-pref-note" class="visually-hidden">Sets which app every Listen button opens. Saved in this browser.</span>
+        </label>
+      </div>
+    </header>
+    <main>
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          The hymn texts here are in the public domain. Full verses link to <a href="https://hymnary.org">Hymnary.org</a>, and practice links open the <a href="https://singyourpart.com">Sing Your Part</a> app.
+        </p>
+        <p>
+          {stats.hymns} hymns, {stats.recordings} recordings, {stats.checked} checked for verse coverage. Last updated {stats.updated}. <a href="/about">How coverage works</a>
+        </p>
+      </div>
+    </footer>
+    <script>
+      const KEY = "christmas-hymns:listen-on";
+      const select = document.getElementById("listen-pref") as HTMLSelectElement | null;
+
+      function load(): string | null {
+        try { return localStorage.getItem(KEY); } catch { return null; }
+      }
+      function save(v: string) {
+        try { localStorage.setItem(KEY, v); } catch { /* storage unavailable: choice lasts for this page only */ }
+      }
+
+      function apply(pref: string) {
+        if (select) select.value = pref;
+        for (const el of document.querySelectorAll<HTMLElement>("[data-listen]")) {
+          const links = JSON.parse(el.dataset.links || "[]");
+          const l = links.find((x: any) => x.id === pref) ?? links[0];
+          if (!l) continue;
+          const main = el.querySelector<HTMLAnchorElement>("[data-main]")!;
+          main.href = l.url;
+          main.dataset.direct = String(l.direct);
+          main.querySelector("[data-label]")!.textContent = `${l.direct ? "Listen on" : "Find on"} ${l.name}`;
+          for (const m of el.querySelectorAll<HTMLElement>("[data-platform]")) {
+            if (m.dataset.platform === l.id) m.setAttribute("aria-current", "true");
+            else m.removeAttribute("aria-current");
+          }
+        }
+      }
+
+      const saved = load();
+      apply(saved && select?.querySelector(`option[value="${saved}"]`) ? saved : select?.value || "youtube");
+      select?.addEventListener("change", () => { save(select.value); apply(select.value); });
+
+      // ---- Sing Your Part: remember the visitor's hymnal ----
+      const HYMNAL_KEY = "christmas-hymns:hymnal";
+      const loadHymnal = () => { try { return localStorage.getItem(HYMNAL_KEY); } catch { return null; } };
+      const saveHymnal = (v: string) => { try { localStorage.setItem(HYMNAL_KEY, v); } catch { /* storage unavailable */ } };
+      function applyHymnal(code: string | null) {
+        for (const el of document.querySelectorAll<HTMLElement>("[data-practice]")) {
+          const options = JSON.parse(el.dataset.options || "[]");
+          const chosen = options.find((x: any) => x.code === code);
+          const o = chosen ?? options[0];
+          if (!o) continue;
+          el.dataset.chosen = String(Boolean(chosen));
+          el.querySelector<HTMLAnchorElement>("[data-main]")!.href = o.url;
+          for (const m of el.querySelectorAll<HTMLElement>("[data-code]")) {
+            const current = m.dataset.code === o.code && m.dataset.number === String(o.number);
+            if (current) m.setAttribute("aria-current", "true"); else m.removeAttribute("aria-current");
+          }
+          const note = el.parentElement?.querySelector<HTMLElement>("[data-practice-note]");
+          if (note) note.textContent = `Opens hymn ${o.number} in ${o.hymnal}${o.detail ? `, ${o.detail}` : ""}. Needs the Sing Your Part app or a free trial.`;
+        }
+      }
+      applyHymnal(loadHymnal());
+      for (const m of document.querySelectorAll<HTMLAnchorElement>("[data-practice] [data-code]")) {
+        m.addEventListener("click", () => { saveHymnal(m.dataset.code!); applyHymnal(m.dataset.code!); });
+      }
+
+      // One menu open at a time; close on outside click, Escape, or after choosing.
+      const menus = [...document.querySelectorAll<HTMLDetailsElement>(".split-more")];
+      const closeAll = (except?: HTMLDetailsElement) => menus.forEach((d) => { if (d !== except) d.open = false; });
+      for (const d of menus) {
+        d.addEventListener("toggle", () => { if (d.open) closeAll(d); });
+        d.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) d.open = false; });
+      }
+      document.addEventListener("click", (e) => {
+        if (!(e.target as HTMLElement).closest(".split-more")) closeAll();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        const open = menus.find((d) => d.open);
+        if (open) { open.open = false; open.querySelector("summary")?.focus(); }
+      });
+    </script>
+  </body>
+</html>

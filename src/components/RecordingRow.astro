@@ -1,0 +1,95 @@
+---
+import StanzaStrip from "./StanzaStrip.astro";
+import ListenMenu from "./ListenMenu.astro";
+import DevAttempts from "./DevAttempts.astro";
+import { hymnTitle } from "../lib/data.js";
+
+interface Props {
+  rec: any;
+  hymn: any;
+  show: "artist" | "hymn";
+}
+const { rec, hymn, show } = Astro.props;
+const details = [rec.album, rec.year].filter(Boolean).join(", ");
+// Show the recording's own title only when it really differs from the hymn's (not just punctuation or accents).
+const letters = (t) => (t ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+const ownTitle = letters(rec.title) !== letters(hymn.title) && !hymn.alt_titles?.some((t) => letters(t) === letters(rec.title));
+const status =
+  rec.status === "instrumental"
+    ? "Instrumental, no words sung"
+    : rec.coverage
+      ? `Sings ${rec.coverage.label}${rec.coverage.optional_sung.length ? ", plus a rarely printed verse" : ""}`
+      : rec.status === "suggested"
+        ? "Verses suggested, waiting for a check"
+        : "Verses not checked yet";
+const otherHymns = rec.isMedley
+  ? [rec.homeHymnId, ...(rec.also_covers ?? [])].filter((id) => id !== hymn.id)
+  : [];
+---
+<li class="rec">
+  <div class="rec-who">
+    {show === "artist" ? (
+      <a class="rec-name" href={`/artists/${rec.artistSlug}`}>{rec.artist}</a>
+    ) : (
+      <a class="rec-name" href={`/hymns/${hymn.id}`}>{hymn.title}</a>
+    )}
+    <span class="rec-title">
+      {ownTitle && <>“{rec.title}”</>}
+      {ownTitle && details && <br />}
+      {details}
+    </span>
+    {otherHymns.length > 0 && (
+      <span class="rec-medley">
+        Medley with {otherHymns.map((id, i) => (
+          <>{i > 0 && " and "}<a href={`/hymns/${id}`}>{hymnTitle(id)}</a></>
+        ))}
+      </span>
+    )}
+    {rec.added_material && <span class="rec-medley">Adds lines that aren’t in the hymn</span>}
+    <ListenMenu rec={rec} />
+  </div>
+  <div class="rec-cov">
+    {rec.status === "instrumental" ? (
+      <span class="rec-instr">♪</span>
+    ) : (
+      <StanzaStrip verses={hymn.verses} sung={rec.sung} partial={rec.partial} checked={Boolean(rec.coverage)} label={status} />
+    )}
+    <span class:list={["rec-status", rec.coverage && "is-checked"]}>
+      {status}
+      {rec.status === "double_verified" && <span class="rec-badge" title="Checked by two people"> ✓✓</span>}
+      {rec.status === "verified" && <span class="rec-badge" title="Checked by one person"> ✓</span>}
+    </span>
+  </div>
+  <DevAttempts attempts={rec.review_attempts} />
+</li>
+
+<style>
+  .rec {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem 2rem;
+    align-items: start;
+    padding: 1rem 0 1.1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .rec-who { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+  .rec-name { font-family: var(--serif); font-size: var(--step-1); text-decoration: none; }
+  .rec-name:hover { text-decoration: underline; text-decoration-color: var(--gilt); }
+  .rec-title, .rec-medley { color: var(--ink-soft); font-size: var(--step--1); }
+  .rec-medley { font-style: italic; }
+  .rec-cov {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+    text-align: right;
+  }
+  .rec-status { font-size: var(--step--1); color: var(--ink-soft); }
+  .rec-status.is-checked { color: var(--ink); font-weight: 500; }
+  .rec-badge { color: var(--gilt-deep); }
+  .rec-instr { font-size: var(--step-2); line-height: 1; color: var(--ink-soft); }
+  @media (max-width: 36rem) {
+    .rec { grid-template-columns: 1fr; }
+    .rec-cov { align-items: flex-start; text-align: left; }
+  }
+</style>

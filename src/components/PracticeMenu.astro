@@ -1,0 +1,134 @@
+---
+// "Practice your part" in the Sing Your Part app. When a hymn is in more than one of the
+// app's hymnals, the chevron lists them; the one a visitor picks is remembered (script in
+// Base.astro) and opened first on every hymn that has it.
+import { tuneCase } from "../lib/data.js";
+
+interface Props {
+  hymn: any;
+}
+const { hymn } = Astro.props;
+const options = hymn.hymnals.map((e) => ({
+  code: e.code,
+  hymnal: e.hymnal,
+  number: e.number,
+  url: e.url,
+  detail: [e.tune ? `${tuneCase(e.tune)} tune` : e.tune_label ? e.tune_label[0].toUpperCase() + e.tune_label.slice(1) : null, e.title_in_hymnal ? `as “${e.title_in_hymnal}”` : null].filter(Boolean).join(", "),
+}));
+const first = options[0];
+const hymnalCount = new Set(options.map((o) => o.code)).size;
+const menuHead = hymnalCount > 1 ? `${hymnalCount} hymnals in Sing Your Part have this hymn` : `${options.length} settings in ${first?.hymnal}`;
+const noteFor = (o) => `Opens hymn ${o.number} in ${o.hymnal}${o.detail ? `, ${o.detail}` : ""}.`;
+---
+{options.length === 0 ? (
+  <span class="button" aria-disabled="true">Not in Sing Your Part yet</span>
+) : (
+  <div class="practice" data-practice data-chosen="false" data-options={JSON.stringify(options)}>
+    <a class="practice-main" href={first.url} target="_blank" rel="noopener" data-main>
+      Practice your part<span class="visually-hidden"> in Sing Your Part (opens in a new tab)</span>
+    </a>
+    {options.length > 1 && (
+      <details class="split-more practice-more">
+        <summary aria-label={hymnalCount > 1 ? `Choose a hymnal (${hymnalCount} have this hymn)` : `Choose a setting (${options.length})`}>
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+        </summary>
+        <div class="practice-menu">
+          <p class="pm-head">{menuHead}</p>
+          <ul role="list">
+            {options.map((o) => (
+              <li>
+                <a href={o.url} target="_blank" rel="noopener" data-code={o.code} data-number={o.number}>
+                  <span class="pm-name">{o.hymnal}</span>
+                  <span class="pm-num">No. {o.number}</span>
+                  <span class="pm-detail">{o.detail}</span>
+                  <span class="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="pm-foot">The hymnal you choose is remembered, so other hymns open in it first too.</p>
+        </div>
+      </details>
+    )}
+  </div>
+)}
+{options.length > 0 && <p class="syp-note" data-practice-note data-first={noteFor(first)}>{noteFor(first)} Needs the Sing Your Part app or a free trial.</p>}
+
+<style>
+  .practice {
+    position: relative;
+    display: inline-flex;
+    align-items: stretch;
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    background: var(--paper);
+  }
+  .practice-main {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 1.1rem;
+    font: 500 var(--step-0) / 1.2 var(--sans);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .practice-main:hover { background: var(--ink); color: var(--paper); }
+
+  .practice-more { display: flex; }
+  .practice-more summary {
+    list-style: none;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    border-left: 1.5px solid var(--ink);
+    cursor: pointer;
+  }
+  .practice-more summary::-webkit-details-marker { display: none; }
+  .practice-more summary svg { width: 0.85rem; height: 0.85rem; fill: none; stroke: var(--ink); stroke-width: 1.6; }
+  .practice-more summary:hover, .practice-more[open] summary { background: var(--ink); }
+  .practice-more summary:hover svg, .practice-more[open] summary svg { stroke: var(--paper); }
+
+  .practice-menu {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: -1.5px;
+    z-index: 20;
+    width: min(22rem, calc(100vw - 2.5rem));
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    box-shadow: 0 10px 24px -12px rgba(30, 37, 71, 0.45);
+  }
+  .pm-head { margin: 0; padding: 0.6rem 0.9rem 0.3rem; font-size: var(--step--1); color: var(--ink-soft); }
+  .practice-menu ul { list-style: none; margin: 0; padding: 0 0 0.2rem; }
+  .practice-menu a {
+    display: grid;
+    grid-template-columns: 1.1rem 1fr auto;
+    column-gap: 0.4rem;
+    padding: 0.5rem 0.9rem 0.5rem 0.6rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .practice-menu a::before {
+    content: "";
+    grid-row: 1 / span 2;
+    align-self: center;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-left: 0.25rem;
+    border-radius: 50%;
+  }
+  .practice-menu a[aria-current="true"]::before { background: var(--gilt); }
+  .practice-menu a:hover, .practice-menu a:focus-visible { background: var(--frost); outline-offset: -3px; }
+  .pm-name { font-weight: 500; }
+  .pm-num { font-family: var(--serif); font-size: var(--step-1); color: var(--gilt-deep); line-height: 1; align-self: center; }
+  .pm-detail { grid-column: 2 / -1; font-size: var(--step--1); color: var(--ink-soft); }
+  .pm-detail:empty { display: none; }
+  .practice-menu a[aria-current="true"] .pm-detail { display: block; }
+  .practice-menu a[aria-current="true"] .pm-detail::after { color: var(--gilt-deep); }
+  [data-chosen="false"] a[aria-current="true"] .pm-detail::after { content: ", opens first"; }
+  [data-chosen="true"] a[aria-current="true"] .pm-detail::after { content: ", your hymnal"; }
+  [data-chosen="false"] a[aria-current="true"] .pm-detail:empty::after { content: "Opens first"; }
+  [data-chosen="true"] a[aria-current="true"] .pm-detail:empty::after { content: "Your hymnal"; }
+  .syp-note { flex-basis: 100%; margin: 0; font-size: var(--step--1); color: var(--ink-soft); }
+  .pm-foot { margin: 0; padding: 0.5rem 0.9rem 0.6rem; border-top: 1px solid var(--rule); font-size: var(--step--1); color: var(--ink-soft); }
+</style>

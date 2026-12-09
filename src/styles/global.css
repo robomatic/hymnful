@@ -1,0 +1,280 @@
+/* Christmas Hymns — tokens
+   Frost paper, indigo ink, gilt leaf (the stamping on a hymnal spine).
+   Season colours follow the liturgical calendar: violet for Advent, gold for Christmas, green for Epiphany. */
+
+:root {
+  --frost: #edf0f4;
+  --paper: #f8f9fb;
+  --ink: #1e2547;
+  --ink-soft: #4f5675;
+  --rule: #c5ccd9;
+  --gilt: #b98d2c;
+  --gilt-deep: #765510;
+  --advent: #5b3f80;
+  --christmas: #765510;
+  --epiphany: #2b6650;
+
+  --serif: "IM Fell English", "Iowan Old Style", Georgia, serif;
+  --serif-sc: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  --sans: "Alegreya Sans", "Gill Sans", "Segoe UI", sans-serif;
+
+  /* modular scale, ratio 1.25 from an 18px base */
+  --step--1: 0.85rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5625rem;
+  --step-3: 1.953rem;
+  --step-4: 2.441rem;
+  --step-5: clamp(2.6rem, 6vw + 0.5rem, 3.815rem);
+
+  --measure: 44rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 112.5%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--frost);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--step-0);
+  line-height: 1.5;
+  font-feature-settings: "kern", "liga", "onum";
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--gilt);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+}
+a:hover { color: var(--gilt-deep); }
+
+:focus-visible {
+  outline: 3px solid var(--gilt);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 62rem);
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- site chrome ---------- */
+
+.site-header {
+  border-bottom: 1px solid var(--rule);
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0.5rem 2rem;
+  padding-block: 1.1rem 0.9rem;
+}
+.wordmark {
+  font-family: var(--serif);
+  font-size: var(--step-2);
+  text-decoration: none;
+}
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-header .wrap > .site-nav { margin-left: auto; }
+
+.listen-pref {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+.listen-pref select {
+  font: inherit;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 3px;
+  padding: 0.25rem 1.8rem 0.25rem 0.55rem;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%231e2547' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 0.7rem;
+  cursor: pointer;
+}
+.listen-pref select:hover { border-color: var(--ink); }
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+}
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--gilt);
+}
+
+main { padding-block: 2.5rem 5rem; }
+
+.site-footer {
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+.site-footer .wrap {
+  padding-block: 1.5rem 2.5rem;
+  max-width: var(--measure);
+  margin-left: max(1.25rem, (100% - 62rem) / 2);
+}
+.site-footer p { margin: 0 0 0.5rem; }
+
+/* ---------- season marks ---------- */
+
+.season {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: var(--step--1);
+  color: var(--season, var(--ink-soft));
+}
+.season::before {
+  content: "";
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: var(--season, var(--ink-soft));
+}
+.season--advent { --season: var(--advent); }
+.season--christmas { --season: var(--christmas); }
+.season--epiphany { --season: var(--epiphany); }
+
+/* ---------- stanza strip: the one memorable device ----------
+   One mark per verse, in hymnal order. Gilt = sung, half gilt = partly sung,
+   dashed = a verse only some hymnals print, faint = not yet checked. */
+
+.strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.22rem;
+  vertical-align: middle;
+}
+.mark {
+  --size: 1.55rem;
+  width: var(--size);
+  height: var(--size);
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 2px;
+  font-size: 0.72rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink-soft);
+  background: var(--paper);
+}
+.mark.optional { border-style: dashed; }
+.mark.sung {
+  background: var(--gilt);
+  border-color: var(--gilt-deep);
+  color: var(--ink);
+  font-weight: 700;
+}
+.mark.partial {
+  background: linear-gradient(135deg, var(--gilt) 50%, var(--paper) 50%);
+  border-color: var(--gilt-deep);
+  color: var(--ink);
+  font-weight: 700;
+}
+.strip.unchecked .mark {
+  border-color: var(--rule);
+  color: #7c829b;
+  background: transparent;
+}
+.strip.small .mark { --size: 1.2rem; font-size: 0.62rem; }
+
+/* ---------- shared bits ---------- */
+
+.lede {
+  font-size: var(--step-1);
+  color: var(--ink-soft);
+  max-width: 38rem;
+  margin: 0.9rem 0 0;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 1.6rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.back:hover { text-decoration: underline; text-decoration-color: var(--gilt); }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 var(--step-0) / 1.2 var(--sans);
+  text-decoration: none;
+}
+.button:hover { background: var(--ink); color: var(--paper); }
+.button--primary { background: var(--ink); color: var(--paper); }
+.button--primary:hover { background: var(--gilt-deep); border-color: var(--gilt-deep); color: var(--paper); }
+.button[aria-disabled="true"] {
+  border-color: var(--rule);
+  color: var(--ink-soft);
+  background: transparent;
+  cursor: default;
+}
+
+.prose { max-width: var(--measure); }
+.prose h2 { font-size: var(--step-3); margin: 2.4rem 0 0.8rem; }
+.prose p, .prose li { max-width: 38rem; }
+
+.empty {
+  max-width: 34rem;
+  padding: 1.2rem 1.4rem;
+  border-left: 3px solid var(--gilt);
+  background: var(--paper);
+  color: var(--ink-soft);
+}
+.empty p { margin: 0; }
+.empty p + p { margin-top: 0.5rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .button, .site-nav a { transition: background-color 120ms, color 120ms; }
+}
