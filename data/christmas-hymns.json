@@ -3311,7 +3311,13 @@
           "partial_verses": ["heaven-cannot-hold"],
           "added_material": null,
           "status": "verified",
-          "evidence": null,
+          "evidence": {
+              "method": "youtube_listen",
+              "source": "https://www.youtube.com/watch?v=i4bs_xi1zn0",
+              "source_title": "James Taylor - In The Bleak Midwinter",
+              "date": "2026-12-09",
+              "notes": "variations of the verses but mostly the same"
+          },
           "reviewed_by": ["Rob"],
           "last_checked": "2026-12-09",
           "links": {},
