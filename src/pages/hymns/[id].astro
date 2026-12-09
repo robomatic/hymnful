@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import StanzaStrip from "../../components/StanzaStrip.astro";
 import RecordingRow from "../../components/RecordingRow.astro";
 import PracticeMenu from "../../components/PracticeMenu.astro";
+import Icon from "../../components/Icon.astro";
 import { hymns, seasonName, tuneCase } from "../../lib/data.js";
 
 export function getStaticPaths() {
@@ -35,14 +36,14 @@ const vocalUnchecked = hymn.recordings.filter((r) => !r.coverage);
             {hymn.text.translator && <>; translated by {hymn.text.translator}</>}
           </dd>
         </div>
-        <div>
+        {(hymn.tune.name || music) && <div>
           <dt>Music</dt>
-          <dd><span class="tune">{tuneCase(hymn.tune.name)}</span>{music && <>, {music}</>}</dd>
-        </div>
+          <dd><span class="tune">{tuneCase(hymn.tune.name)}</span>{hymn.tune.name && music && <>, </>}{music}</dd>
+        </div>}
       </dl>
 
       <div class="actions">
-        <a class="button button--primary" href={hymn.links.full_verses}>Read all verses on Hymnary.org</a>
+        <a class="button button--primary" href={hymn.links.full_verses} target="_blank" rel="noopener"><Icon name="arrow-square-out" />Read all verses on Hymnary.org</a>
         <PracticeMenu hymn={hymn} />
       </div>
     </header>

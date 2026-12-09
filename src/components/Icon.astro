@@ -1,0 +1,16 @@
+---
+// Phosphor icons, duotone weight. Inlined so they inherit currentColor.
+import arrowSquareOut from "@phosphor-icons/core/assets/duotone/arrow-square-out-duotone.svg?raw";
+import caretDown from "@phosphor-icons/core/assets/duotone/caret-down-duotone.svg?raw";
+import arrowLeft from "@phosphor-icons/core/assets/duotone/arrow-left-duotone.svg?raw";
+
+const icons = { "arrow-square-out": arrowSquareOut, "caret-down": caretDown, "arrow-left": arrowLeft };
+
+interface Props {
+  name: keyof typeof icons;
+  class?: string;
+}
+const { name, class: className } = Astro.props;
+const svg = icons[name].replace("<svg", `<svg class="ph-icon ${className ?? ""}" aria-hidden="true" focusable="false"`);
+---
+<Fragment set:html={svg} />

@@ -3307,13 +3307,13 @@
           "album": "James Taylor at Christmas",
           "year": 2006,
           "type": "vocal",
-          "verses_sung": null,
-          "partial_verses": [],
+          "verses_sung": ["frosty-wind", "angels-archangels", "what-can-i-give"],
+          "partial_verses": ["heaven-cannot-hold"],
           "added_material": null,
-          "status": "unreviewed",
+          "status": "verified",
           "evidence": null,
-          "reviewed_by": [],
-          "last_checked": null,
+          "reviewed_by": ["Rob"],
+          "last_checked": "2026-12-09",
           "links": {},
           "review_attempts": []
         }
@@ -4458,6 +4458,2384 @@
       ],
       "verse_notes": null,
       "text_status": "draft",
+      "recordings": []
+    },
+    {
+      "id": "behold-the-bridegroom",
+      "title": "Behold the Bridegroom Cometh",
+      "alt_titles": [],
+      "season": "advent",
+      "first_line": "Behold the Bridegroom cometh in the middle of the night",
+      "text": {
+        "author": "Greek troparion",
+        "translator": "Gerard Moultrie",
+        "year": 1864
+      },
+      "tune": {
+        "name": "SECOND MODE MELODY",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Behold+the+Bridegroom+cometh+in+the+middle+of+the+night+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 545,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/545",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "middle-of-the-night",
+          "n": 1,
+          "first_line": "Behold the Bridegroom cometh in the middle of the night",
+          "core": true
+        },
+        {
+          "id": "beware",
+          "n": 2,
+          "first_line": "Do thou, my soul, beware, beware, lest thou in sleep sink down",
+          "core": true
+        },
+        {
+          "id": "day-of-fear",
+          "n": 3,
+          "first_line": "That day, the day of fear, shall come",
+          "core": true
+        },
+        {
+          "id": "slumber",
+          "n": 4,
+          "first_line": "Beware, my soul; beware, beware, lest thou in slumber lie",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "wake-awake",
+      "title": "Wake, Awake, for Night Is Flying",
+      "alt_titles": [],
+      "season": "advent",
+      "first_line": "“Wake, awake, for night is flying,” the watchmen on the heights are crying",
+      "text": {
+        "author": "Philipp Nicolai",
+        "translator": "Catherine Winkworth",
+        "year": 1599
+      },
+      "tune": {
+        "name": "WACHET AUF",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=%E2%80%9CWake%2C+awake%2C+for+night+is+flying%2C%E2%80%9D+the+watchmen+on+the+heights+are+crying+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 546,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/546",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "night-is-flying",
+          "n": 1,
+          "first_line": "“Wake, awake, for night is flying,” the watchmen on the heights are crying",
+          "core": true
+        },
+        {
+          "id": "zion-hears",
+          "n": 2,
+          "first_line": "Zion hears the watchmen singing, and all her heart with joy is springing",
+          "core": true
+        },
+        {
+          "id": "heavens-adore",
+          "n": 3,
+          "first_line": "Now let all the heav’ns adore Thee",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "how-shall-i-receive-thee",
+      "title": "O How Shall I Receive Thee",
+      "alt_titles": [],
+      "season": "advent",
+      "first_line": "Oh, how shall I receive Thee, how greet Thee, Lord, aright?",
+      "text": {
+        "author": "Paul Gerhardt",
+        "translator": "Arthur Tozer Russell",
+        "year": 1653
+      },
+      "tune": {
+        "name": "HERRNHUT",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Oh%2C+how+shall+I+receive+Thee%2C+how+greet+Thee%2C+Lord%2C+aright%3F+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 548,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/548",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "receive-thee",
+          "n": 1,
+          "first_line": "Oh, how shall I receive Thee, how greet Thee, Lord, aright?",
+          "core": true
+        },
+        {
+          "id": "palms",
+          "n": 2,
+          "first_line": "Thy Zion palms is strewing, and branches fresh and fair",
+          "core": true
+        },
+        {
+          "id": "fetters",
+          "n": 3,
+          "first_line": "I lay in fetters groaning, Thou com’st to set me free",
+          "core": true
+        },
+        {
+          "id": "love-caused",
+          "n": 4,
+          "first_line": "Love caused Thine incarnation; love brought Thee down to me",
+          "core": true
+        },
+        {
+          "id": "sadhearted",
+          "n": 5,
+          "first_line": "Rejoice, then, ye sadhearted, who sit in deepest gloom",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "break-forth",
+      "title": "Break Forth, O Beauteous Heavenly Light",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Break forth, O beauteous heav’nly light, and usher in the morning",
+      "text": {
+        "author": "Johann Rist",
+        "translator": "John Troutbeck",
+        "year": 1641
+      },
+      "tune": {
+        "name": "ERMUNTRE DICH",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Break+forth%2C+O+beauteous+heav%E2%80%99nly+light%2C+and+usher+in+the+morning+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 549,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/549",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "usher-in",
+          "n": 1,
+          "first_line": "Break forth, O beauteous heav’nly light, and usher in the morning",
+          "core": true
+        },
+        {
+          "id": "herald",
+          "n": 2,
+          "first_line": "Break forth, O beauteous heav’nly light, to herald our salvation",
+          "core": true
+        },
+        {
+          "id": "all-blessing",
+          "n": 3,
+          "first_line": "All blessing, thanks and praise to Thee, Lord Jesus",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "lift-up-your-heads",
+      "title": "Lift Up Your Heads, Ye Mighty Gates",
+      "alt_titles": [],
+      "season": "advent",
+      "first_line": "Lift up your heads, ye mighty gates",
+      "text": {
+        "author": "Georg Weissel",
+        "translator": "Catherine Winkworth",
+        "year": 1642
+      },
+      "tune": {
+        "name": "TRURO / MACHT HOCH DIE TÜR",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Lift+up+your+heads%2C+ye+mighty+gates+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 551,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/551",
+            "status": "verified",
+            "checked": "2026-12-09",
+            "tune": "TRURO"
+          },
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 550,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/550",
+            "status": "verified",
+            "checked": "2026-12-09",
+            "tune": "MACHT HOCH DIE TÜR"
+          },
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 297,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/297",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 146,
+            "url": "https://singyourpart.app/hymnal/th1961/song/146",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "mighty-gates",
+          "n": 1,
+          "first_line": "Lift up your heads, ye mighty gates",
+          "core": true
+        },
+        {
+          "id": "helper",
+          "n": 2,
+          "first_line": "A helper just, He comes to thee",
+          "core": true
+        },
+        {
+          "id": "blest-land",
+          "n": 3,
+          "first_line": "O blest the land, the city blest",
+          "core": true
+        },
+        {
+          "id": "fling-wide",
+          "n": 4,
+          "first_line": "Fling wide the portals of your heart",
+          "core": false
+        },
+        {
+          "id": "redeemer-come",
+          "n": 5,
+          "first_line": "Redeemer, come! I open wide my heart to Thee",
+          "core": true
+        },
+        {
+          "id": "sovereign",
+          "n": 6,
+          "first_line": "So come, my Sov’reign; enter in!",
+          "core": false
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation. Cantus Christi also has a four-verse setting (No. 550).",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "rejoice-all-ye-believers",
+      "title": "Rejoice, All Ye Believers",
+      "alt_titles": [],
+      "season": "advent",
+      "first_line": "Rejoice, all ye believers, and let your lights appear",
+      "text": {
+        "author": "Laurentius Laurenti",
+        "translator": "Sarah Borthwick Findlater",
+        "year": 1700
+      },
+      "tune": {
+        "name": "LANCASHIRE",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Rejoice%2C+all+ye+believers%2C+and+let+your+lights+appear+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 552,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/552",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "believers",
+          "n": 1,
+          "first_line": "Rejoice, all ye believers, and let your lights appear",
+          "core": true
+        },
+        {
+          "id": "lamps",
+          "n": 2,
+          "first_line": "See that your lamps are burning",
+          "core": true
+        },
+        {
+          "id": "patience",
+          "n": 3,
+          "first_line": "Ye saints, who here in patience your cross and sufferings bore",
+          "core": true
+        },
+        {
+          "id": "hope",
+          "n": 4,
+          "first_line": "Our hope and expectation, O Jesus, now appear",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "from-east-to-west",
+      "title": "From East to West, from Shore to Shore",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "From east to west, from shore to shore",
+      "text": {
+        "author": "Coelius Sedulius",
+        "translator": "John Ellerton",
+        "year": 450
+      },
+      "tune": {
+        "name": "ROUEN",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=From+east+to+west%2C+from+shore+to+shore+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 553,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/553",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "shore-to-shore",
+          "n": 1,
+          "first_line": "From east to west, from shore to shore",
+          "core": true
+        },
+        {
+          "id": "creator-wears",
+          "n": 2,
+          "first_line": "Behold, the world’s Creator wears the form and fashion of a slave",
+          "core": true
+        },
+        {
+          "id": "wondrously",
+          "n": 3,
+          "first_line": "For this how wondrously He wrought!",
+          "core": true
+        },
+        {
+          "id": "angels-word",
+          "n": 4,
+          "first_line": "She bowed her to the angel’s word",
+          "core": true
+        },
+        {
+          "id": "oxens-stall",
+          "n": 5,
+          "first_line": "He shrank not from the oxen’s stall",
+          "core": true
+        },
+        {
+          "id": "angels-in-sky",
+          "n": 6,
+          "first_line": "And while the angels in the sky",
+          "core": true
+        },
+        {
+          "id": "blessed-morn",
+          "n": 7,
+          "first_line": "All glory for this blessed morn",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "how-lovely-shines",
+      "title": "How Lovely Shines the Morning Star",
+      "alt_titles": [],
+      "season": "epiphany",
+      "first_line": "How lovely shines the Morning Star!",
+      "text": {
+        "author": "Philipp Nicolai",
+        "translator": null,
+        "year": 1599
+      },
+      "tune": {
+        "name": "WIE SCHÖN LEUCHTET",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=How+lovely+shines+the+Morning+Star%21+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 554,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/554",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 296,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/296",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "morning-star",
+          "n": 1,
+          "first_line": "How lovely shines the Morning Star!",
+          "core": true
+        },
+        {
+          "id": "highest-joy",
+          "n": 2,
+          "first_line": "O highest joy by mortals won",
+          "core": true
+        },
+        {
+          "id": "waiting-heart",
+          "n": 3,
+          "first_line": "Now richly to my waiting heart",
+          "core": true
+        },
+        {
+          "id": "pledge-of-peace",
+          "n": 4,
+          "first_line": "A pledge of peace from God I see",
+          "core": true
+        },
+        {
+          "id": "mighty-father",
+          "n": 5,
+          "first_line": "Thou, mighty Father, in Thy Son",
+          "core": true
+        },
+        {
+          "id": "lift-voice",
+          "n": 6,
+          "first_line": "Lift up the voice and strike the string",
+          "core": true
+        },
+        {
+          "id": "joy-to-know",
+          "n": 7,
+          "first_line": "Oh, joy to know that Thou, my Friend",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "savior-of-the-nations",
+      "title": "Savior of the Nations, Come",
+      "alt_titles": [],
+      "season": "advent",
+      "first_line": "Savior of the nations, come; Virgin’s Son, make here Thy home",
+      "text": {
+        "author": "Ambrose of Milan; Martin Luther",
+        "translator": "William M. Reynolds",
+        "year": 1524
+      },
+      "tune": {
+        "name": "NUN KOMM, DER HEIDEN HEILAND",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Savior+of+the+nations%2C+come%3B+Virgin%E2%80%99s+Son%2C+make+here+Thy+home+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 555,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/555",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 316,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/316",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 165,
+            "url": "https://singyourpart.app/hymnal/th1961/song/165",
+            "status": "verified",
+            "checked": "2026-12-09",
+            "title_in_hymnal": "Saviour of the Nations, Come"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "nations-come",
+          "n": 1,
+          "first_line": "Savior of the nations, come; Virgin’s Son, make here Thy home",
+          "core": true
+        },
+        {
+          "id": "not-by-flesh",
+          "n": 2,
+          "first_line": "Not by human flesh and blood",
+          "core": true
+        },
+        {
+          "id": "wondrous-birth",
+          "n": 3,
+          "first_line": "Wondrous birth! O wondrous Child",
+          "core": true
+        },
+        {
+          "id": "fathers-throne",
+          "n": 4,
+          "first_line": "From the Father’s throne He came",
+          "core": true
+        },
+        {
+          "id": "only-son",
+          "n": 5,
+          "first_line": "Thou, the Father’s only Son",
+          "core": true
+        },
+        {
+          "id": "praise-father",
+          "n": 6,
+          "first_line": "Praise to God the Father sing",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "comfort-comfort",
+      "title": "Comfort, Comfort Ye My People",
+      "alt_titles": [],
+      "season": "advent",
+      "first_line": "Comfort, comfort ye my people, speak ye peace",
+      "text": {
+        "author": "Johannes Olearius",
+        "translator": "Catherine Winkworth",
+        "year": 1671
+      },
+      "tune": {
+        "name": "AINSI QU’ON OIT LE CERF",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Comfort%2C+comfort+ye+my+people%2C+speak+ye+peace+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 558,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/558",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 298,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/298",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 148,
+            "url": "https://singyourpart.app/hymnal/th1961/song/148",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "comfort",
+          "n": 1,
+          "first_line": "Comfort, comfort ye my people, speak ye peace",
+          "core": true
+        },
+        {
+          "id": "pardon",
+          "n": 2,
+          "first_line": "Yea, her sins our God will pardon",
+          "core": true
+        },
+        {
+          "id": "heralds-voice",
+          "n": 3,
+          "first_line": "For the herald’s voice is crying",
+          "core": true
+        },
+        {
+          "id": "crooked",
+          "n": 4,
+          "first_line": "Make ye straight what long was crooked",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "let-all-together-praise",
+      "title": "Let All Together Praise Our God",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Let all together praise our God upon His lofty throne",
+      "text": {
+        "author": "Nikolaus Herman",
+        "translator": null,
+        "year": 1560
+      },
+      "tune": {
+        "name": "LOBT GOTT, IHR CHRISTEN",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Let+all+together+praise+our+God+upon+His+lofty+throne+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 559,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/559",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "praise-our-god",
+          "n": 1,
+          "first_line": "Let all together praise our God upon His lofty throne",
+          "core": true
+        },
+        {
+          "id": "majesty",
+          "n": 2,
+          "first_line": "He lays aside His majesty",
+          "core": true
+        },
+        {
+          "id": "wonderful-exchange",
+          "n": 3,
+          "first_line": "Behold the wonderful exchange",
+          "core": true
+        },
+        {
+          "id": "gates-of-paradise",
+          "n": 4,
+          "first_line": "The glorious gates of Paradise",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "on-jordans-bank",
+      "title": "On Jordan’s Bank the Baptist’s Cry",
+      "alt_titles": [],
+      "season": "advent",
+      "first_line": "On Jordan’s bank the Baptist’s cry announces that the Lord is nigh",
+      "text": {
+        "author": "Charles Coffin",
+        "translator": "John Chandler",
+        "year": 1736
+      },
+      "tune": {
+        "name": "ALSTONE",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=On+Jordan%E2%80%99s+bank+the+Baptist%E2%80%99s+cry+announces+that+the+Lord+is+nigh+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 560,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/560",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "baptists-cry",
+          "n": 1,
+          "first_line": "On Jordan’s bank the Baptist’s cry announces that the Lord is nigh",
+          "core": true
+        },
+        {
+          "id": "cleansed",
+          "n": 2,
+          "first_line": "Then cleansed be ev’ry Christian breast",
+          "core": true
+        },
+        {
+          "id": "our-salvation",
+          "n": 3,
+          "first_line": "For Thou art our Salvation, Lord",
+          "core": true
+        },
+        {
+          "id": "healing-hand",
+          "n": 4,
+          "first_line": "Lay on the sick Thy healing hand",
+          "core": true
+        },
+        {
+          "id": "eternal-son",
+          "n": 5,
+          "first_line": "All praise, eternal Son, to Thee",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "the-lord-at-first",
+      "title": "The Lord at First Did Adam Make",
+      "alt_titles": [],
+      "season": "advent",
+      "first_line": "The Lord at first did Adam make",
+      "text": {
+        "author": "Traditional English carol",
+        "translator": null,
+        "year": null
+      },
+      "tune": {
+        "name": null,
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=The+Lord+at+first+did+Adam+make+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 562,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/562",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "adam",
+          "n": 1,
+          "first_line": "The Lord at first did Adam make",
+          "core": true
+        },
+        {
+          "id": "goodness",
+          "n": 2,
+          "first_line": "Now mark the goodness of the Lord",
+          "core": true
+        },
+        {
+          "id": "blessings",
+          "n": 3,
+          "first_line": "Now for the blessings we enjoy",
+          "core": true
+        },
+        {
+          "id": "tide-is-nigh",
+          "n": 4,
+          "first_line": "And now the tide is nigh at hand",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "the-angel-gabriel",
+      "title": "The Angel Gabriel from Heaven Came",
+      "alt_titles": [],
+      "season": "advent",
+      "first_line": "The angel Gabriel from heaven came",
+      "text": {
+        "author": "Basque carol",
+        "translator": "Sabine Baring-Gould",
+        "year": 1922
+      },
+      "tune": {
+        "name": "GABRIEL’S MESSAGE",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=The+angel+Gabriel+from+heaven+came+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 563,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/563",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "from-heaven-came",
+          "n": 1,
+          "first_line": "The angel Gabriel from heaven came",
+          "core": true
+        },
+        {
+          "id": "handmaid",
+          "n": 2,
+          "first_line": "“The handmaid of the Lord” thy title is",
+          "core": true
+        },
+        {
+          "id": "meekly-bowed",
+          "n": 3,
+          "first_line": "Then gentle Mary meekly bowed her head",
+          "core": true
+        },
+        {
+          "id": "emmanuel-born",
+          "n": 4,
+          "first_line": "Of her, Emmanuel, the Christ, was born",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "good-people-all",
+      "title": "Good People All, This Christmas Time (Wexford Carol)",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Good people all, this Christmas time",
+      "text": {
+        "author": "Traditional Irish carol",
+        "translator": null,
+        "year": null
+      },
+      "tune": {
+        "name": "WEXFORD CAROL",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Good+people+all%2C+this+Christmas+time+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 565,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/565",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "christmas-time",
+          "n": 1,
+          "first_line": "Good people all, this Christmas time",
+          "core": true
+        },
+        {
+          "id": "night-before",
+          "n": 2,
+          "first_line": "The night before that happy tide",
+          "core": true
+        },
+        {
+          "id": "songs-and-praises",
+          "n": 3,
+          "first_line": "Let all your songs and praises be",
+          "core": true
+        },
+        {
+          "id": "shepherds-keep",
+          "n": 4,
+          "first_line": "Near Bethlehem did shepherds keep",
+          "core": true
+        },
+        {
+          "id": "thankful-heart",
+          "n": 5,
+          "first_line": "With thankful heart and joyful mind",
+          "core": true
+        },
+        {
+          "id": "three-wise-men",
+          "n": 6,
+          "first_line": "There were three wise men from afar",
+          "core": true
+        },
+        {
+          "id": "tributes",
+          "n": 7,
+          "first_line": "Come, let us then our tributes pay",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "songs-of-praise-the-angels",
+      "title": "Songs of Praise the Angels Sang",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Songs of praise the angels sang",
+      "text": {
+        "author": "James Montgomery",
+        "translator": null,
+        "year": 1819
+      },
+      "tune": {
+        "name": null,
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Songs+of+praise+the+angels+sang+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 575,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/575",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "angels-sang",
+          "n": 1,
+          "first_line": "Songs of praise the angels sang",
+          "core": true
+        },
+        {
+          "id": "awoke-the-morn",
+          "n": 2,
+          "first_line": "Songs of praise awoke the morn",
+          "core": true
+        },
+        {
+          "id": "pass-away",
+          "n": 3,
+          "first_line": "Heav’n and earth must pass away!",
+          "core": true
+        },
+        {
+          "id": "man-alone",
+          "n": 4,
+          "first_line": "And can man alone be dumb",
+          "core": true
+        },
+        {
+          "id": "saints-below",
+          "n": 5,
+          "first_line": "Saints below, with heart and voice",
+          "core": true
+        },
+        {
+          "id": "latest-breath",
+          "n": 6,
+          "first_line": "Borne upon their latest breath",
+          "core": true
+        },
+        {
+          "id": "hymns-of-glory",
+          "n": 7,
+          "first_line": "Hymns of glory, songs of praise",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "sing-we-now-of-christmas",
+      "title": "Sing We Now of Christmas",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Sing we now of Christmas, Noel sing we here",
+      "text": {
+        "author": "Traditional French carol",
+        "translator": null,
+        "year": null
+      },
+      "tune": {
+        "name": "NOËL NOUVELET",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Sing+we+now+of+Christmas%2C+Noel+sing+we+here+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 576,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/576",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "noel-sing",
+          "n": 1,
+          "first_line": "Sing we now of Christmas, Noel sing we here",
+          "core": true
+        },
+        {
+          "id": "angels-called",
+          "n": 2,
+          "first_line": "Angels called to shepherds",
+          "core": true
+        },
+        {
+          "id": "in-the-stall",
+          "n": 3,
+          "first_line": "In the stall they found Him",
+          "core": true
+        },
+        {
+          "id": "eastern-country",
+          "n": 4,
+          "first_line": "From the eastern country came the kings",
+          "core": true
+        },
+        {
+          "id": "gold-and-myrrh",
+          "n": 5,
+          "first_line": "Gold and myrrh they took there",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "this-little-babe",
+      "title": "This Little Babe",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "This little Babe so few days old",
+      "text": {
+        "author": "Robert Southwell",
+        "translator": null,
+        "year": 1595
+      },
+      "tune": {
+        "name": "DAS NEUGEBORNE KINDELEIN",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=This+little+Babe+so+few+days+old+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 578,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/578",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "few-days-old",
+          "n": 1,
+          "first_line": "This little Babe so few days old",
+          "core": true
+        },
+        {
+          "id": "with-tears",
+          "n": 2,
+          "first_line": "With tears He fights and wins the field",
+          "core": true
+        },
+        {
+          "id": "camp-is-pitched",
+          "n": 3,
+          "first_line": "His camp is pitched in a stall",
+          "core": true
+        },
+        {
+          "id": "join-thou",
+          "n": 4,
+          "first_line": "My soul, with Christ join thou in fight",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "from-heaven-above",
+      "title": "From Heaven Above to Earth I Come",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "From heav’n above to earth I come",
+      "text": {
+        "author": "Martin Luther",
+        "translator": "Catherine Winkworth",
+        "year": 1535
+      },
+      "tune": {
+        "name": "VOM HIMMEL HOCH",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=From+heav%E2%80%99n+above+to+earth+I+come+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 582,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/582",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 304,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/304",
+            "status": "verified",
+            "checked": "2026-12-09",
+            "title_in_hymnal": "From Heaven High I Come to You"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 166,
+            "url": "https://singyourpart.app/hymnal/th1961/song/166",
+            "status": "verified",
+            "checked": "2026-12-09",
+            "title_in_hymnal": "From Heaven High I Come to You"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "heaven-above",
+          "n": 1,
+          "first_line": "From heav’n above to earth I come",
+          "core": true
+        },
+        {
+          "id": "born-a-child",
+          "n": 2,
+          "first_line": "To you this night is born a Child",
+          "core": true
+        },
+        {
+          "id": "this-is-christ",
+          "n": 3,
+          "first_line": "This is the Christ, our God and Lord",
+          "core": true
+        },
+        {
+          "id": "gifts-bestow",
+          "n": 4,
+          "first_line": "He will on you the gifts bestow",
+          "core": true
+        },
+        {
+          "id": "tokens",
+          "n": 5,
+          "first_line": "These are the tokens ye shall mark",
+          "core": true
+        },
+        {
+          "id": "gladsome-cheer",
+          "n": 6,
+          "first_line": "Now let us all, with gladsome cheer",
+          "core": true
+        },
+        {
+          "id": "give-heed",
+          "n": 7,
+          "first_line": "Give heed, my heart; lift up thine eyes",
+          "core": true
+        },
+        {
+          "id": "noble-guest",
+          "n": 8,
+          "first_line": "Welcome to earth, Thou noble Guest",
+          "core": true
+        },
+        {
+          "id": "created-all",
+          "n": 9,
+          "first_line": "Ah, Lord, who hast created all",
+          "core": true
+        },
+        {
+          "id": "thousand-times",
+          "n": 10,
+          "first_line": "Were earth a thousand times as fair",
+          "core": true
+        },
+        {
+          "id": "velvets",
+          "n": 11,
+          "first_line": "For velvets soft and silken stuff",
+          "core": true
+        },
+        {
+          "id": "pleaseth-thee",
+          "n": 12,
+          "first_line": "And thus, dear Lord, it pleaseth Thee",
+          "core": true
+        },
+        {
+          "id": "dearest-jesus",
+          "n": 13,
+          "first_line": "Ah, dearest Jesus, holy Child",
+          "core": true
+        },
+        {
+          "id": "very-joy",
+          "n": 14,
+          "first_line": "My heart for very joy doth leap",
+          "core": true
+        },
+        {
+          "id": "glory-to-god",
+          "n": 15,
+          "first_line": "Glory to God in highest heav’n",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "a-boy-was-born",
+      "title": "A Boy Was Born in Bethlehem",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "A Boy was born in Bethlehem",
+      "text": {
+        "author": "Latin carol (Puer natus in Bethlehem)",
+        "translator": null,
+        "year": null
+      },
+      "tune": {
+        "name": "PUER NATUS",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=A+Boy+was+born+in+Bethlehem+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 583,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/583",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "born-in-bethlehem",
+          "n": 1,
+          "first_line": "A Boy was born in Bethlehem",
+          "core": true
+        },
+        {
+          "id": "low-he-lays",
+          "n": 2,
+          "first_line": "For low He lays within a stall",
+          "core": true
+        },
+        {
+          "id": "servant",
+          "n": 3,
+          "first_line": "He let Himself a servant be",
+          "core": true
+        },
+        {
+          "id": "word-of-god",
+          "n": 4,
+          "first_line": "Then praise the Word of God",
+          "core": true
+        },
+        {
+          "id": "threefold",
+          "n": 5,
+          "first_line": "And praised be God in threefold might",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "of-the-fathers-love",
+      "title": "Of the Father’s Love Begotten",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Of the Father’s love begotten, ere the worlds began to be",
+      "text": {
+        "author": "Aurelius Clemens Prudentius",
+        "translator": "John Mason Neale and Henry W. Baker",
+        "year": 405
+      },
+      "tune": {
+        "name": "DIVINUM MYSTERIUM",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Of+the+Father%E2%80%99s+love+begotten%2C+ere+the+worlds+began+to+be+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 587,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/587",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Hymns of Grace (2015)",
+            "code": "hog2015",
+            "number": 214,
+            "url": "https://singyourpart.app/hymnal/hog2015/song/214",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "love-begotten",
+          "n": 1,
+          "first_line": "Of the Father’s love begotten, ere the worlds began to be",
+          "core": true
+        },
+        {
+          "id": "at-his-word",
+          "n": 2,
+          "first_line": "At His word the worlds were framed",
+          "core": true
+        },
+        {
+          "id": "human-fashion",
+          "n": 3,
+          "first_line": "He is found in human fashion",
+          "core": true
+        },
+        {
+          "id": "birth-blessed",
+          "n": 4,
+          "first_line": "O that birth forever blessed",
+          "core": true
+        },
+        {
+          "id": "seers",
+          "n": 5,
+          "first_line": "This is He whom seers in old time",
+          "core": true
+        },
+        {
+          "id": "heights-of-heaven",
+          "n": 6,
+          "first_line": "O ye heights of heav’n, adore Him",
+          "core": true
+        },
+        {
+          "id": "christ-to-thee",
+          "n": 7,
+          "first_line": "Christ, to Thee with God the Father",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "lo-god-our-god",
+      "title": "Lo, God, Our God, Has Come",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Lo, God, our God, has come! To us a Child is born",
+      "text": {
+        "author": "Horatius Bonar",
+        "translator": null,
+        "year": 1866
+      },
+      "tune": {
+        "name": null,
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Lo%2C+God%2C+our+God%2C+has+come%21+To+us+a+Child+is+born+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 592,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/592",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "has-come",
+          "n": 1,
+          "first_line": "Lo, God, our God, has come! To us a Child is born",
+          "core": true
+        },
+        {
+          "id": "in-love",
+          "n": 2,
+          "first_line": "Rejoice! our God has come, in love and lowliness",
+          "core": true
+        },
+        {
+          "id": "word-made-flesh",
+          "n": 3,
+          "first_line": "Praise ye the Word made flesh",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "on-christmas-night",
+      "title": "On Christmas Night All Christians Sing (Sussex Carol)",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "On Christmas night all Christians sing",
+      "text": {
+        "author": "Traditional English carol",
+        "translator": null,
+        "year": null
+      },
+      "tune": {
+        "name": "SUSSEX CAROL",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=On+Christmas+night+all+Christians+sing+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 594,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/594",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "all-christians-sing",
+          "n": 1,
+          "first_line": "On Christmas night all Christians sing",
+          "core": true
+        },
+        {
+          "id": "men-on-earth",
+          "n": 2,
+          "first_line": "Then why should men on earth be so sad",
+          "core": true
+        },
+        {
+          "id": "sin-departs",
+          "n": 3,
+          "first_line": "When sin departs before His grace",
+          "core": true
+        },
+        {
+          "id": "out-of-darkness",
+          "n": 4,
+          "first_line": "All out of darkness we have light",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "all-my-heart",
+      "title": "All My Heart This Night Rejoices",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "All my heart this night rejoices",
+      "text": {
+        "author": "Paul Gerhardt",
+        "translator": "Catherine Winkworth",
+        "year": 1653
+      },
+      "tune": {
+        "name": "WARUM SOLLT’ ICH",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=All+my+heart+this+night+rejoices+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 595,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/595",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 307,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/307",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 150,
+            "url": "https://singyourpart.app/hymnal/th1961/song/150",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "rejoices",
+          "n": 1,
+          "first_line": "All my heart this night rejoices",
+          "core": true
+        },
+        {
+          "id": "conqueror",
+          "n": 2,
+          "first_line": "Forth today the Conqu’ror goeth",
+          "core": true
+        },
+        {
+          "id": "dread",
+          "n": 3,
+          "first_line": "Shall we still dread God’s displeasure",
+          "core": true
+        },
+        {
+          "id": "lamb",
+          "n": 4,
+          "first_line": "He becomes the Lamb that taketh sin away",
+          "core": true
+        },
+        {
+          "id": "banish-sadness",
+          "n": 5,
+          "first_line": "Come, then, banish all your sadness",
+          "core": true
+        },
+        {
+          "id": "cherish",
+          "n": 6,
+          "first_line": "Dearest Lord, Thee will I cherish",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "on-this-day-earth-shall-ring",
+      "title": "On This Day Earth Shall Ring",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "On this day earth shall ring",
+      "text": {
+        "author": "Piae Cantiones (1582)",
+        "translator": "Jane M. Joseph",
+        "year": 1924
+      },
+      "tune": {
+        "name": "PERSONENT HODIE",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=On+this+day+earth+shall+ring+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 597,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/597",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "earth-shall-ring",
+          "n": 1,
+          "first_line": "On this day earth shall ring",
+          "core": true
+        },
+        {
+          "id": "his-the-doom",
+          "n": 2,
+          "first_line": "His the doom, ours the mirth",
+          "core": true
+        },
+        {
+          "id": "bright-star",
+          "n": 3,
+          "first_line": "God’s bright star o’er His head",
+          "core": true
+        },
+        {
+          "id": "angels-sing",
+          "n": 4,
+          "first_line": "On this day angels sing",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "who-is-this",
+      "title": "Who Is This, So Weak and Helpless",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Who is this, so weak and helpless",
+      "text": {
+        "author": "William Walsham How",
+        "translator": null,
+        "year": 1867
+      },
+      "tune": {
+        "name": "EIFIONYDD",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Who+is+this%2C+so+weak+and+helpless+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 598,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/598",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Psalter Hymnal (2018)",
+            "code": "tph2018",
+            "number": 330,
+            "url": "https://singyourpart.app/hymnal/tph2018/song/330",
+            "status": "verified",
+            "checked": "2026-12-09"
+          },
+          {
+            "hymnal": "Trinity Hymnal (1961)",
+            "code": "th1961",
+            "number": 169,
+            "url": "https://singyourpart.app/hymnal/th1961/song/169",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "weak-and-helpless",
+          "n": 1,
+          "first_line": "Who is this, so weak and helpless",
+          "core": true
+        },
+        {
+          "id": "man-of-sorrows",
+          "n": 2,
+          "first_line": "Who is this, a Man of Sorrows",
+          "core": true
+        },
+        {
+          "id": "drops-of-blood",
+          "n": 3,
+          "first_line": "Who is this? Behold Him shedding",
+          "core": true
+        },
+        {
+          "id": "hangs-there-dying",
+          "n": 4,
+          "first_line": "Who is this that hangs there dying",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "songs-of-thankfulness",
+      "title": "Songs of Thankfulness and Praise",
+      "alt_titles": [],
+      "season": "epiphany",
+      "first_line": "Songs of thankfulness and praise, Jesus, Lord, to Thee we raise",
+      "text": {
+        "author": "Christopher Wordsworth",
+        "translator": null,
+        "year": 1862
+      },
+      "tune": {
+        "name": "TICHFIELD",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Songs+of+thankfulness+and+praise%2C+Jesus%2C+Lord%2C+to+Thee+we+raise+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 599,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/599",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "thankfulness",
+          "n": 1,
+          "first_line": "Songs of thankfulness and praise, Jesus, Lord, to Thee we raise",
+          "core": true
+        },
+        {
+          "id": "jordans-stream",
+          "n": 2,
+          "first_line": "Manifest at Jordan’s stream",
+          "core": true
+        },
+        {
+          "id": "making-whole",
+          "n": 3,
+          "first_line": "Manifest in making whole palsied limbs",
+          "core": true
+        },
+        {
+          "id": "grace-to-see",
+          "n": 4,
+          "first_line": "Grant us grace to see Thee, Lord",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "gabriels-message",
+      "title": "Gabriel’s Message Does Away",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Gabriel’s message does away Satan’s curse",
+      "text": {
+        "author": "Piae Cantiones (1582)",
+        "translator": "John Mason Neale",
+        "year": 1853
+      },
+      "tune": {
+        "name": null,
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Gabriel%E2%80%99s+message+does+away+Satan%E2%80%99s+curse+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 601,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/601",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "does-away",
+          "n": 1,
+          "first_line": "Gabriel’s message does away Satan’s curse",
+          "core": true
+        },
+        {
+          "id": "despised",
+          "n": 2,
+          "first_line": "He that comes despised shall reign",
+          "core": true
+        },
+        {
+          "id": "weakness",
+          "n": 3,
+          "first_line": "Weakness shall the strong confound",
+          "core": true
+        },
+        {
+          "id": "sword",
+          "n": 4,
+          "first_line": "By the sword that was His own",
+          "core": true
+        },
+        {
+          "id": "art-by-art",
+          "n": 5,
+          "first_line": "Art by art shall be assailed",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "we-sing-immanuel",
+      "title": "We Sing, Immanuel, Thy Praise",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "We sing, Immanuel, Thy praise, Thou Prince of Life",
+      "text": {
+        "author": "Paul Gerhardt",
+        "translator": "Catherine Winkworth",
+        "year": 1653
+      },
+      "tune": {
+        "name": "ORMISTON",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=We+sing%2C+Immanuel%2C+Thy+praise%2C+Thou+Prince+of+Life+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 602,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/602",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "thy-praise",
+          "n": 1,
+          "first_line": "We sing, Immanuel, Thy praise, Thou Prince of Life",
+          "core": true
+        },
+        {
+          "id": "since-first",
+          "n": 2,
+          "first_line": "For Thee, since first the world was made",
+          "core": true
+        },
+        {
+          "id": "ever-blest",
+          "n": 3,
+          "first_line": "Now art Thou here, Thou ever blest",
+          "core": true
+        },
+        {
+          "id": "all-gladness",
+          "n": 4,
+          "first_line": "From Thee above all gladness flows",
+          "core": true
+        },
+        {
+          "id": "my-head",
+          "n": 5,
+          "first_line": "Thou art my Head, my Lord divine",
+          "core": true
+        },
+        {
+          "id": "sing-thy-praises",
+          "n": 6,
+          "first_line": "Thus will I sing Thy praises here",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "arise-and-shine",
+      "title": "Arise and Shine in Splendor",
+      "alt_titles": [],
+      "season": "epiphany",
+      "first_line": "Arise and shine in splendor",
+      "text": {
+        "author": "Martin Opitz",
+        "translator": null,
+        "year": 1628
+      },
+      "tune": {
+        "name": "WELT, ICH MUSS DICH LASSEN",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Arise+and+shine+in+splendor+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 603,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/603",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "splendor",
+          "n": 1,
+          "first_line": "Arise and shine in splendor",
+          "core": true
+        },
+        {
+          "id": "darkness-lying",
+          "n": 2,
+          "first_line": "See earth in darkness lying",
+          "core": true
+        },
+        {
+          "id": "remotest-races",
+          "n": 3,
+          "first_line": "The world’s remotest races",
+          "core": true
+        },
+        {
+          "id": "eyes-in-wonder",
+          "n": 4,
+          "first_line": "Lift up thine eyes in wonder",
+          "core": true
+        },
+        {
+          "id": "leap-for-gladness",
+          "n": 5,
+          "first_line": "Thy heart will leap for gladness",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "shepherds-came",
+      "title": "Shepherds Came, Their Praises Bringing",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Shepherds came, their praises bringing",
+      "text": {
+        "author": "Latin carol (Quem pastores laudavere)",
+        "translator": null,
+        "year": null
+      },
+      "tune": {
+        "name": "QUEM PASTORES",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Shepherds+came%2C+their+praises+bringing+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 604,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/604",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "praises-bringing",
+          "n": 1,
+          "first_line": "Shepherds came, their praises bringing",
+          "core": true
+        },
+        {
+          "id": "sages",
+          "n": 2,
+          "first_line": "Sages, whom a star had guided",
+          "core": true
+        },
+        {
+          "id": "king-of-heaven",
+          "n": 3,
+          "first_line": "Jesus, born the King of heaven",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "unto-us-a-boy",
+      "title": "Unto Us a Boy Is Born",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Unto us a Boy is born",
+      "text": {
+        "author": "Piae Cantiones (1582)",
+        "translator": "Percy Dearmer",
+        "year": 1928
+      },
+      "tune": {
+        "name": "PUER NOBIS",
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Unto+us+a+Boy+is+born+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 606,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/606",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "boy-is-born",
+          "n": 1,
+          "first_line": "Unto us a Boy is born",
+          "core": true
+        },
+        {
+          "id": "cradled",
+          "n": 2,
+          "first_line": "Cradled in a stall was He",
+          "core": true
+        },
+        {
+          "id": "herod",
+          "n": 3,
+          "first_line": "Herod then with fear was filled",
+          "core": true
+        },
+        {
+          "id": "marys-son",
+          "n": 4,
+          "first_line": "Now may Mary’s Son, who came",
+          "core": true
+        },
+        {
+          "id": "alpha-omega",
+          "n": 5,
+          "first_line": "Alpha and Omega He!",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
+      "recordings": []
+    },
+    {
+      "id": "now-praise-we-christ",
+      "title": "Now Praise We Christ, the Holy One",
+      "alt_titles": [],
+      "season": "christmas",
+      "first_line": "Now praise we Christ, the Holy One",
+      "text": {
+        "author": "Coelius Sedulius; Martin Luther",
+        "translator": "Richard Massie",
+        "year": 1524
+      },
+      "tune": {
+        "name": null,
+        "composer": null,
+        "year": null
+      },
+      "links": {
+        "full_verses": "https://hymnary.org/search?qu=Now+praise+we+Christ%2C+the+Holy+One+in%3Atexts",
+        "full_verses_status": "search",
+        "sing_your_part": [
+          {
+            "hymnal": "Cantus Christi (2020)",
+            "code": "cc2020",
+            "number": 607,
+            "url": "https://singyourpart.app/hymnal/cc2020/song/607",
+            "status": "verified",
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      "verses": [
+        {
+          "id": "holy-one",
+          "n": 1,
+          "first_line": "Now praise we Christ, the Holy One",
+          "core": true
+        },
+        {
+          "id": "all-things",
+          "n": 2,
+          "first_line": "He who Himself all things did make",
+          "core": true
+        },
+        {
+          "id": "grace-and-power",
+          "n": 3,
+          "first_line": "The grace and pow’r of God the Lord",
+          "core": true
+        },
+        {
+          "id": "noble-mother",
+          "n": 4,
+          "first_line": "The noble mother bore a Son",
+          "core": true
+        },
+        {
+          "id": "manger-hay",
+          "n": 5,
+          "first_line": "Upon a manger filled with hay",
+          "core": true
+        },
+        {
+          "id": "heavenly-choirs",
+          "n": 6,
+          "first_line": "The heav’nly choirs rejoice and raise",
+          "core": true
+        },
+        {
+          "id": "all-honor",
+          "n": 7,
+          "first_line": "All honor unto Christ the Lord",
+          "core": true
+        }
+      ],
+      "verse_notes": "Verses as printed in Cantus Christi (2020); other hymnals may print fewer or use another translation.",
+      "text_status": "draft",
+      "source": "cantus-christi-2020",
       "recordings": []
     }
   ]

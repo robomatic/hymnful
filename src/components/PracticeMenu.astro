@@ -2,6 +2,7 @@
 // "Practice your part" in the Sing Your Part app. When a hymn is in more than one of the
 // app's hymnals, the chevron lists them; the one a visitor picks is remembered (script in
 // Base.astro) and opened first on every hymn that has it.
+import Icon from "./Icon.astro";
 import { tuneCase } from "../lib/data.js";
 
 interface Props {
@@ -25,12 +26,12 @@ const noteFor = (o) => `Opens hymn ${o.number} in ${o.hymnal}${o.detail ? `, ${o
 ) : (
   <div class="practice" data-practice data-chosen="false" data-options={JSON.stringify(options)}>
     <a class="practice-main" href={first.url} target="_blank" rel="noopener" data-main>
-      Practice your part<span class="visually-hidden"> in Sing Your Part (opens in a new tab)</span>
+      <Icon name="arrow-square-out" />Practice your part<span class="visually-hidden"> in Sing Your Part (opens in a new tab)</span>
     </a>
     {options.length > 1 && (
       <details class="split-more practice-more">
         <summary aria-label={hymnalCount > 1 ? `Choose a hymnal (${hymnalCount} have this hymn)` : `Choose a setting (${options.length})`}>
-          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+          <Icon name="caret-down" />
         </summary>
         <div class="practice-menu">
           <p class="pm-head">{menuHead}</p>
@@ -66,6 +67,7 @@ const noteFor = (o) => `Opens hymn ${o.number} in ${o.hymnal}${o.detail ? `, ${o
   .practice-main {
     display: inline-flex;
     align-items: center;
+    gap: 0.5rem;
     padding: 0.6rem 1.1rem;
     font: 500 var(--step-0) / 1.2 var(--sans);
     color: var(--ink);
@@ -83,9 +85,9 @@ const noteFor = (o) => `Opens hymn ${o.number} in ${o.hymnal}${o.detail ? `, ${o
     cursor: pointer;
   }
   .practice-more summary::-webkit-details-marker { display: none; }
-  .practice-more summary svg { width: 0.85rem; height: 0.85rem; fill: none; stroke: var(--ink); stroke-width: 1.6; }
+  .practice-more summary :global(svg) { width: 1.1rem; height: 1.1rem; color: var(--ink); }
   .practice-more summary:hover, .practice-more[open] summary { background: var(--ink); }
-  .practice-more summary:hover svg, .practice-more[open] summary svg { stroke: var(--paper); }
+  .practice-more summary:hover :global(svg), .practice-more[open] summary :global(svg) { color: var(--paper); }
 
   .practice-menu {
     position: absolute;

@@ -2,6 +2,7 @@
 // Split button: the main part opens the listener's chosen platform (set in the
 // header, remembered in this browser); the chevron lists every platform.
 // Server-rendered for YouTube; the script in Base.astro swaps to the saved choice.
+import Icon from "./Icon.astro";
 import { listenLinks, DEFAULT_PLATFORM } from "../lib/platforms.js";
 
 interface Props {
@@ -15,13 +16,13 @@ const what = `${rec.artist}, “${rec.title}”`;
 ---
 <div class="listen" data-listen data-links={JSON.stringify(links.map(({ id, name, url, direct }) => ({ id, name, url, direct })))}>
   <a class="listen-main" href={first.url} target="_blank" rel="noopener" data-main data-direct={String(first.direct)}>
-    <svg class="listen-glyph" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" /></svg>
+    <Icon name="arrow-square-out" class="listen-glyph" />
     <span data-label>{verb(first)} {first.name}</span>
     <span class="visually-hidden">: {what} (opens in a new tab)</span>
   </a>
   <details class="split-more listen-more">
     <summary aria-label={`Choose where to listen to ${what}`}>
-      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+      <Icon name="caret-down" />
     </summary>
     <ul class="listen-menu" role="list">
       {links.map((l) => (
@@ -60,9 +61,9 @@ const what = `${rec.artist}, “${rec.title}”`;
     color: var(--ink);
   }
   .listen-main[data-direct="false"] { font-weight: 400; }
-  .listen-glyph { width: 0.7rem; height: 0.7rem; fill: var(--gilt-deep); }
+  .listen-main :global(.listen-glyph) { color: var(--gilt-deep); }
   .listen-main:hover { background: var(--ink); color: var(--paper); }
-  .listen-main:hover .listen-glyph { fill: var(--gilt); }
+  .listen-main:hover :global(.listen-glyph) { color: var(--gilt); }
 
   .listen-more { position: static; display: flex; }
   .listen-more summary {
@@ -74,11 +75,11 @@ const what = `${rec.artist}, “${rec.title}”`;
     cursor: pointer;
   }
   .listen-more summary::-webkit-details-marker { display: none; }
-  .listen-more summary svg { width: 0.75rem; height: 0.75rem; fill: none; stroke: var(--ink); stroke-width: 1.6; }
+  .listen-more summary :global(svg) { width: 1rem; height: 1rem; color: var(--ink); }
   .listen-more summary:hover { background: var(--ink); }
-  .listen-more summary:hover svg { stroke: var(--paper); }
+  .listen-more summary:hover :global(svg) { color: var(--paper); }
   .listen-more[open] summary { background: var(--ink); }
-  .listen-more[open] summary svg { stroke: var(--paper); }
+  .listen-more[open] summary :global(svg) { color: var(--paper); }
 
   .listen-menu {
     position: absolute;
