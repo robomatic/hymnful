@@ -19,6 +19,10 @@ const {
   description = "Every traditional Christmas hymn, with all its verses, a way to practice your part, and the artists who recorded it.",
 } = Astro.props;
 const fullTitle = title ? `${title} | Hymnful` : "Hymnful";
+// Social share image. Crawlers need an absolute URL, so set `site` in astro.config.mjs.
+const socialImage = new URL("/hymnful-social-dark.jpeg", Astro.site ?? Astro.url).href;
+const socialAlt = "Hymnful: Christmas hymns discovery app";
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const nav = [
   { href: "/", label: "Hymns" },
@@ -37,6 +41,19 @@ const isCurrent = (href) => (href === "/" ? path === "/" || path.startsWith("/hy
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hymnful" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1344" />
+    <meta property="og:image:height" content="756" />
+    <meta property="og:image:alt" content={socialAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={socialAlt} />
     <meta name="theme-color" content="#1e2547" />
     <link rel="icon" href="/hymnful-logo.svg" type="image/svg+xml" />
   </head>
