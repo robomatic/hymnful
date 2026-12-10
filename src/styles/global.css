@@ -1,4 +1,4 @@
-/* Christmas Hymns — tokens
+/* Hymnful — tokens
    Frost paper, indigo ink, gilt leaf (the stamping on a hymnal spine).
    Season colours follow the liturgical calendar: violet for Advent, gold for Christmas, green for Epiphany. */
 
@@ -96,10 +96,14 @@ h1, h2, h3 {
   padding-block: 1.1rem 0.9rem;
 }
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-family: var(--serif);
   font-size: var(--step-2);
   text-decoration: none;
 }
+.wordmark img { width: 2.5rem; height: 2.5rem; }
 .site-nav ul {
   display: flex;
   flex-wrap: wrap;
@@ -281,3 +285,10 @@ main { padding-block: 2.5rem 5rem; }
 
 /* Phosphor duotone icons: sized to the text, coloured by the surrounding text */
 .ph-icon { width: 1.15em; height: 1.15em; flex: none; fill: currentColor; }
+
+.footer-crest {
+  display: flex;
+  justify-content: center;
+  padding-block: 4rem 6rem;
+}
+.footer-crest img { width: 197px; height: auto; }

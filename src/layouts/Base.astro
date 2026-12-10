@@ -18,7 +18,7 @@ const {
   title,
   description = "Every traditional Christmas hymn, with all its verses, a way to practice your part, and the artists who recorded it.",
 } = Astro.props;
-const fullTitle = title ? `${title} | Christmas Hymns` : "Christmas Hymns";
+const fullTitle = title ? `${title} | Hymnful` : "Hymnful";
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const nav = [
   { href: "/", label: "Hymns" },
@@ -38,12 +38,12 @@ const isCurrent = (href) => (href === "/" ? path === "/" || path.startsWith("/hy
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta name="theme-color" content="#1e2547" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/hymnful-logo.svg" type="image/svg+xml" />
   </head>
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="wordmark" href="/">Christmas Hymns</a>
+        <a class="wordmark" href="/"><img src="/hymnful-logo.svg" alt="" width="40" height="40" />Hymnful</a>
         <nav class="site-nav" aria-label="Main">
           <ul>
             {nav.map((n) => (
@@ -75,6 +75,9 @@ const isCurrent = (href) => (href === "/" ? path === "/" || path.startsWith("/hy
         </p>
       </div>
     </footer>
+    <div class="footer-crest">
+      <img src="/hymnful-pictogram.png" alt="Hymnful crest" width="197" height="253" loading="lazy" />
+    </div>
     <script>
       const KEY = "christmas-hymns:listen-on";
       const select = document.getElementById("listen-pref") as HTMLSelectElement | null;
